@@ -48,7 +48,23 @@ require_relative 'ruby_code_parser/detectors/overuse_class_methods_detector'
 
 # 5. Strategies
 require_relative 'ruby_code_parser/strategies/type_inference/llm_type_strategy'
-require_relative 'ruby_code_parser/strategies/validation/prompt_strategies'
+
+# Validation strategies (AI-based)
+require_relative 'ruby_code_parser/strategies/validation/base_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/heuristic_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/srp_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/ocp_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/lsp_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/dip_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/isp_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/law_of_demeter_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/dry_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/information_expert_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/encapsulation_validation_strategy'
+require_relative 'ruby_code_parser/strategies/validation/overuse_class_methods_validation_strategy'
+
+# Prompts for AI validation
+require_relative 'ruby_code_parser/strategies/prompts/prompt_templates'
 
 # 6. Facade (must be after components it uses)
 require_relative 'ruby_code_parser/facade'
@@ -62,6 +78,7 @@ require_relative 'ruby_code_parser/reporter'
 # 9. Services (for PR analysis)
 require_relative 'ruby_code_parser/services/github_service'
 require_relative 'ruby_code_parser/services/diff_analyzer'
+require_relative 'ruby_code_parser/services/ai_explanation_service'
 require_relative 'ruby_code_parser/services/pull_request_analyzer'
 
 # 10. PR Report generation

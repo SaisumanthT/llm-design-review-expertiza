@@ -15,6 +15,7 @@
 #   --output DIR      Output directory for reports (default: "reports")
 #   --format FMT      Output formats: json,md,html (default: all)
 #   --config FILE     Config file path (YAML or JSON)
+#   --[no-]llm        Enable/disable LLM validation (overrides config)
 #   --verbose         Enable verbose output
 #   --help            Show this help
 
@@ -47,7 +48,8 @@ class PRAnalyzerCLI
       config_file: nil,
       filter: nil,
       csv_file: nil,
-      report_only_changed: true  # Only report violations in changed code
+      report_only_changed: true,  # Only report violations in changed code
+      llm_enabled: nil  # nil = use config file, true/false = override
     }
   end
 
@@ -119,6 +121,10 @@ class PRAnalyzerCLI
 
       opts.on("--[no-]changed-only", "Only report violations in changed code (default: true)") do |v|
         @options[:report_only_changed] = v
+      end
+
+      opts.on("--[no-]llm", "Enable LLM validation (overrides config)") do |v|
+        @options[:llm_enabled] = v
       end
 
       opts.on("-h", "--help", "Show this help") do
@@ -198,7 +204,14 @@ class PRAnalyzerCLI
     )
 
     diff_analyzer = RubyCodeParser::Services::DiffAnalyzer.new
-    facade = RubyCodeParser::Facade.new
+
+    # Pass the loaded config to the facade so LLM settings are available
+    # Override llm_enabled if CLI flag was provided
+    facade_config = config.to_h
+    if !@options[:llm_enabled].nil?
+      facade_config[:llm_enabled] = @options[:llm_enabled]
+    end
+    facade = RubyCodeParser::Facade.new(config: facade_config)
 
     RubyCodeParser::Services::PullRequestAnalyzer.new(
       github_service: github_service,
@@ -224,7 +237,11 @@ class PRAnalyzerCLI
   end
 
   def load_config
-    RubyCodeParser::Config.new(config_file: @options[:config_file])
+    # Load config from specified file, or default to config/default.yml or config.yml
+    config_file = @options[:config_file]
+    config_file ||= 'config/default.yml' unless File.exist?('config.yml')
+    config_file ||= 'config.yml'
+    RubyCodeParser::Config.new(config_file: config_file)
   end
 end
 
