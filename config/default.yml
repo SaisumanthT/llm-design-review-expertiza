@@ -81,9 +81,10 @@ detectors:
 
 # LLM settings for validation (optional)
 llm:
-  enabled: false
-  provider: openai
-  model: gpt-4o-mini
+  enabled: true
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1
+  model: openai/gpt-4o-mini
   temperature: 0.2
   max_tokens: 2000
   timeout: 30

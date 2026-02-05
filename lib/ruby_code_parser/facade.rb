@@ -175,7 +175,7 @@ class RubyCodeParser
     def build_validation_strategies(ai_service = nil)
       # Use AI-based strategies if AI service is available and enabled, otherwise use heuristic
       if ai_service&.enabled
-        log "  Using AI-based validation strategies" if @config[:verbose]
+        log "  [AIExplanationService] Using AI-based validation strategies" if @config[:verbose]
         build_ai_validation_strategies(ai_service)
       else
         log "  Using heuristic validation strategies (LLM disabled)" if @config[:verbose]
@@ -189,12 +189,14 @@ class RubyCodeParser
       llm_config = @config[:llm] || {}
       Services::AIExplanationService.new(config: llm_config)
     rescue LoadError => e
-      log "[WARN] AI service not available: #{e.message}" if @config[:verbose]
+      log "[AIExplanationService] [WARN] AI service not available: #{e.message}" if @config[:verbose]
       nil
     end
 
     def llm_enabled?
-      @config[:llm_enabled] || @config.dig(:llm, :enabled) || false
+      return @config[:llm_enabled] unless @config[:llm_enabled].nil?
+
+      @config.dig(:llm, :enabled) || false
     end
 
     def build_ai_validation_strategies(ai_service)

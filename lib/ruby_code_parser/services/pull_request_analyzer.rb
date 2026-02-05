@@ -292,7 +292,7 @@ class RubyCodeParser
 
         @llm_analyzer.analyze_file(local_path, project_file, violations)
       rescue => e
-        log "    [WARN] LLM file review failed: #{e.message}" if @config[:verbose]
+        log "    [AIExplanationService] [WARN] LLM file review failed: #{e.message}" if @config[:verbose]
         nil
       end
 
@@ -308,7 +308,7 @@ class RubyCodeParser
 
         @llm_analyzer.analyze_pr(pr_info_hash, file_results)
       rescue => e
-        log "  [WARN] LLM PR analysis failed: #{e.message}" if @config[:verbose]
+        log "  [AIExplanationService] [WARN] LLM PR analysis failed: #{e.message}" if @config[:verbose]
         nil
       end
 

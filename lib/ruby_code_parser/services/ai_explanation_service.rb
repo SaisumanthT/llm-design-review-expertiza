@@ -88,6 +88,7 @@ class RubyCodeParser
 
         ::OpenAI::Client.new(
           access_token: api_key,
+          uri_base: config[:base_url] || 'https://api.openai.com/',
           request_timeout: config[:timeout] || 30
         )
       end

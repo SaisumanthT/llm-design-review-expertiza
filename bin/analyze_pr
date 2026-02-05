@@ -211,6 +211,8 @@ class PRAnalyzerCLI
     if !@options[:llm_enabled].nil?
       facade_config[:llm_enabled] = @options[:llm_enabled]
     end
+    # Also pass verbose option so LLM status messages appear
+    facade_config[:verbose] = @options[:verbose]
     facade = RubyCodeParser::Facade.new(config: facade_config)
 
     RubyCodeParser::Services::PullRequestAnalyzer.new(
