@@ -17,16 +17,17 @@
 | Metric | Count |
 |--------|-------|
 | Files Analyzed | 97 |
-| Files with Violations | 21 |
-| Total Violations | 38 |
-| Violations in Changed Code | 38 |
-| High Severity Violations | 19 |
+| Files with Violations | 26 |
+| Total Violations | 59 |
+| Violations in Changed Code | 59 |
+| High Severity Violations | 23 |
 
 ### Violations by Design Principle
 
 | Principle | Count |
 |-----------|-------|
-| Information Expert | 32 |
+| Information Expert | 47 |
+| Law of Demeter | 6 |
 | Single Responsibility Principle | 4 |
 | Overuse of Class Methods | 1 |
 | Interface Segregation Principle | 1 |
@@ -70,13 +71,14 @@
 
 - **Class/Module:** `LotteryController`
 - **Line:** 85
-- **Confidence:** 75%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `create_new_teams_for_bidding_response` manipulates external state 8 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -104,13 +106,14 @@ def create_new_teams_for_bidding_response(teams, assignment, users_bidding_info)
 
 - **Class/Module:** `ParticipantsController`
 - **Line:** 205
-- **Confidence:** 63%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `get_user_info` manipulates external state 6 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -126,13 +129,14 @@ def get_user_info(team_participant, assignment)
 
 - **Class/Module:** `ParticipantsController`
 - **Line:** 221
-- **Confidence:** 63%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `get_signup_topics_for_assignment` manipulates external state 6 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -160,13 +164,14 @@ def get_signup_topics_for_assignment(assignment_id, team_info, team_id)
 
 - **Class/Module:** `ReviewMappingController`
 - **Line:** 54
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `add_reviewer` manipulates external state 12 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -182,13 +187,14 @@ def add_reviewer
 
 - **Class/Module:** `ReviewMappingController`
 - **Line:** 344
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `automatic_review_mapping` manipulates external state 19 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -204,13 +210,14 @@ def automatic_review_mapping
 
 - **Class/Module:** `ReviewMappingController`
 - **Line:** 515
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `peer_review_strategy` manipulates external state 40 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -227,17 +234,54 @@ def peer_review_strategy(assignment_id, review_strategy, participants_hash)
 **Status:** modified
 **Changes:** +6 / -6
 
-#### 1. Information Expert
+#### 1. Law of Demeter
 
 - **Class/Module:** `SignUpSheetController`
 - **Line:** 290
-- **Confidence:** 100%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `delete_signup_as_instructor` contains a call chain of length 4: `participant.team.submitted_files.empty`
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+if !participant.team.submitted_files.empty? || !participant.team.hyperlinks.empty?
+```
+
+#### 2. Law of Demeter
+
+- **Class/Module:** `SignUpSheetController`
+- **Line:** 290
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `delete_signup_as_instructor` contains a call chain of length 4: `participant.team.hyperlinks.empty`
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+if !participant.team.submitted_files.empty? || !participant.team.hyperlinks.empty?
+```
+
+#### 3. Information Expert
+
+- **Class/Module:** `SignUpSheetController`
+- **Line:** 290
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `delete_signup_as_instructor` manipulates external state 16 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -249,17 +293,18 @@ def delete_signup_as_instructor
     participant = AssignmentParticipant.find_by(user_id: user.id, parent_id: assignment.id)
 ```
 
-#### 2. Information Expert
+#### 4. Information Expert
 
 - **Class/Module:** `SignUpSheetController`
 - **Line:** 424
-- **Confidence:** 69%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `switch_original_topic_to_approved_suggested_topic` manipulates external state 7 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -280,13 +325,14 @@ def switch_original_topic_to_approved_suggested_topic
 
 - **Class/Module:** `StudentTeamsController`
 - **Line:** 122
-- **Confidence:** 75%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `remove_participant` manipulates external state 8 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -321,13 +367,14 @@ def remove_participant
 
 - **Class/Module:** `TeamsParticipantsController`
 - **Line:** 1
-- **Confidence:** 67%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Class has 8 methods (limit: 7). Consider splitting responsibilities.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Heuristic analysis indicates the class may have multiple responsibilities.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -341,30 +388,50 @@ end
 
 - **Class/Module:** `TeamsParticipantsController`
 - **Line:** 1
-- **Confidence:** 77%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Class has 8 instance variables (limit: 6). Too much state suggests multiple responsibilities.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Heuristic analysis indicates the class may have multiple responsibilities.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Review the class responsibilities and consider splitting into focused classes.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
 # Instance variables: @assignmen, @team, @teams_participant, @assignment, @teams_participants, @member
 ```
 
-#### 3. Information Expert
+#### 3. Law of Demeter
 
 - **Class/Module:** `TeamsParticipantsController`
 - **Line:** 17
-- **Confidence:** 100%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `create` contains a call chain of length 4: `tp.errors.full_messages.to_sentence`
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+flash.now[:error] = tp.errors.full_messages.to_sentence
+```
+
+#### 4. Information Expert
+
+- **Class/Module:** `TeamsParticipantsController`
+- **Line:** 17
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `create` manipulates external state 12 times vs 4 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -399,13 +466,14 @@ def create
 
 - **Class/Module:** `AssignmentHelper`
 - **Line:** 78
-- **Confidence:** 81%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `get_data_for_list_submissions` manipulates external state 9 times vs 1 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -436,17 +504,38 @@ def get_data_for_list_submissions(team)
 **Status:** modified
 **Changes:** +7 / -7
 
-#### 1. Information Expert
+#### 1. Law of Demeter
+
+- **Class/Module:** `SignUpSheetHelper`
+- **Line:** 59
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `render_participant_info` contains a call chain of length 4: `participant.team.teams_participants.size`
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+if participant.team.teams_participants.size == 0
+          participant.team.destroy
+          html += '<a href="/sign_up_sheet/delete_signup_as_instructor?' + 'id='+ participant.team_id.to_s + '&topic_id=' + topic.id.to_s + '">'
+```
+
+#### 2. Information Expert
 
 - **Class/Module:** `SignUpSheetHelper`
 - **Line:** 33
-- **Confidence:** 94%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `get_intelligent_topic_row` manipulates external state 11 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -458,17 +547,18 @@ def get_intelligent_topic_row(topic, selected_topics, max_team_size = 3)
                      '<tr bgcolor="yellow">'
 ```
 
-#### 2. Information Expert
+#### 3. Information Expert
 
 - **Class/Module:** `SignUpSheetHelper`
 - **Line:** 59
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `render_participant_info` manipulates external state 15 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -499,7 +589,28 @@ def render_participant_info(topic, assignment, participants)
 **Status:** modified
 **Changes:** +1 / -1
 
-> No design principle violations detected.
+#### 1. Information Expert
+
+- **Class/Module:** `MailWorker`
+- **Line:** 80
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `drop_outstanding_reviews` manipulates external state 5 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def drop_outstanding_reviews
+    reviews = ResponseMap.where(reviewed_object_id: assignment_id)
+    reviews.each do |review|
+      review_has_began = Response.where(map_id: review.id)
+      if review_has_began.size.zero?
+        review_to_drop = ResponseMap.where(id: review.id)
+```
 
 ### app/models/assignment.rb
 
@@ -513,17 +624,37 @@ def render_participant_info(topic, assignment, participants)
 **Status:** modified
 **Changes:** +5 / -5
 
-#### 1. Information Expert
+#### 1. Law of Demeter
 
 - **Class/Module:** `AssignmentParticipant`
 - **Line:** 171
-- **Confidence:** 100%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `review_file_path` contains a call chain of length 4: `participant.team.directory_num.to_s`
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+return no_team_path if participant.team.nil?
+    assignment.path + '/' + participant.team.directory_num.to_s + '_review' + '/' + response_map_id.to_s
+```
+
+#### 2. Information Expert
+
+- **Class/Module:** `AssignmentParticipant`
+- **Line:** 171
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `review_file_path` manipulates external state 12 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -543,14 +674,38 @@ def review_file_path(response_map_id = nil, participant = nil)
 #### 1. Information Expert
 
 - **Class/Module:** `AssignmentTeam`
+- **Line:** 283
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `create_new_team` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def create_new_team(user_id, signuptopic)
+    t_user = TeamsParticipant.create(team_id: id, user_id: user_id)
+    SignedUpTeam.create(topic_id: signuptopic.id, team_id: id, is_waitlisted: 0)
+    parent = TeamNode.create(parent_id: signuptopic.assignment_id, node_object_id: id)
+    TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)
+  end
+```
+
+#### 2. Information Expert
+
+- **Class/Module:** `AssignmentTeam`
 - **Line:** 212
-- **Confidence:** 69%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `team` manipulates external state 7 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -570,14 +725,38 @@ def self.team(participant)
 #### 1. Information Expert
 
 - **Class/Module:** `Cake`
+- **Line:** 96
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `get_total_score_for_question` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def get_total_score_for_question(review_type, question_id, participant_id, assignment_id, reviewee_id)
+    # get the reviewer's team id for the currently answered question
+    team_id = Team.joins([:teams_participants, teams_participants: [{ user: :participants }]]).where('participants.id = ? and teams.parent_id in (?)', participant_id, assignment_id).first
+    team_id = team_id.id if team_id
+    if review_type == 'TeammateReviewResponseMap'
+      answers_for_team_members = get_answers_for_teammatereview(team_id, question_id, participant_id, assignment_id, reviewee_id)
+```
+
+#### 2. Information Expert
+
+- **Class/Module:** `Cake`
 - **Line:** 107
-- **Confidence:** 69%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `get_answers_for_teammatereview` manipulates external state 7 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -589,12 +768,56 @@ def get_answers_for_teammatereview(team_id, question_id, participant_id, assignm
       and answer is not null and response_maps.reviewer_id in (?) and answers.question_id in (?) and response_maps.reviewee_id not in (?)", team_members, assignment_id, participant_id, question_id, reviewee_id).to_a
 ```
 
+#### 3. Information Expert
+
+- **Class/Module:** `Cake`
+- **Line:** 116
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `calculate_total_score` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def calculate_total_score(question_answers)
+    question_score = 0.0
+    question_answers.each do |question_answer|
+      # calculate score per question
+      unless question_answer.answer.nil?
+        question_score += question_answer.answer
+```
+
 ### app/models/course_team.rb
 
 **Status:** modified
 **Changes:** +1 / -1
 
-> No design principle violations detected.
+#### 1. Information Expert
+
+- **Class/Module:** `CourseTeam`
+- **Line:** 70
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `add_member` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def add_member(user, _id = nil)
+    raise "The user \"#{user.name}\" is already a member of the team, \"#{name}\"" if user?(user)
+
+    t_user = TeamsParticipant.create(user_id: user.id, team_id: id)
+    parent = TeamNode.find_by(node_object_id: id)
+    TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)
+```
 
 ### app/models/invitation.rb
 
@@ -612,13 +835,14 @@ def get_answers_for_teammatereview(team_id, question_id, participant_id, assignm
 
 - **Class/Module:** `MentorManagement`
 - **Line:** 43
-- **Confidence:** 69%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `assign_mentor` manipulates external state 7 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -630,22 +854,65 @@ def self.assign_mentor(assignment_id, team_id)
     # return if assignments can't accept mentors
 ```
 
+#### 2. Information Expert
+
+- **Class/Module:** `MentorManagement`
+- **Line:** 124
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `zip_mentors_with_team_count` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def self.zip_mentors_with_team_count(assignment_id)
+    mentor_ids = mentors_for_assignment(assignment_id).pluck(:user_id)
+    return [] if mentor_ids.empty?
+    team_counts = {}
+    mentor_ids.each { |id| team_counts[id] = 0 }
+    #E2351 removed (:team_id) after .count to fix balancing algorithm
+```
+
 ### app/models/mentored_team.rb
 
 **Status:** modified
 **Changes:** +2 / -2
 
-#### 1. Information Expert
+#### 1. Law of Demeter
+
+- **Class/Module:** `MentoredTeam`
+- **Line:** 22
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `import_team_members` contains a call chain of length 4: `teammate.to_s.strip.empty`
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+if teammate.to_s.strip.empty?
+          user = User.find_by(name: teammate.to_s)
+```
+
+#### 2. Information Expert
 
 - **Class/Module:** `MentoredTeam`
 - **Line:** 4
-- **Confidence:** 63%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `add_member` manipulates external state 6 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -657,6 +924,29 @@ def add_member(user, _assignment_id = nil)
           can_add_member = true
 ```
 
+#### 3. Information Expert
+
+- **Class/Module:** `MentoredTeam`
+- **Line:** 22
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `import_team_members` manipulates external state 5 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def import_team_members(row_hash)
+        row_hash[:teammembers].each_with_index do |teammate, _index|
+          if teammate.to_s.strip.empty?
+            next
+          end
+          user = User.find_by(name: teammate.to_s)
+```
+
 ### app/models/participant.rb
 
 **Status:** modified
@@ -666,13 +956,14 @@ def add_member(user, _assignment_id = nil)
 
 - **Class/Module:** `Participant`
 - **Line:** 58
-- **Confidence:** 63%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `force_delete` manipulates external state 6 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -707,13 +998,14 @@ def force_delete(maps)
 
 - **Class/Module:** `SignUpTopic`
 - **Line:** 20
-- **Confidence:** 63%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `import` manipulates external state 6 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -734,13 +1026,14 @@ def self.import(row_hash, session, _id = nil)
 
 - **Class/Module:** `SignedUpTeam`
 - **Line:** 9
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `find_team_participants` manipulates external state 29 times vs 5 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -755,14 +1048,37 @@ def self.find_team_participants(assignment_id, ip_address = nil)
 #### 2. Information Expert
 
 - **Class/Module:** `SignedUpTeam`
-- **Line:** 47
+- **Line:** 41
 - **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `find_team_participants` manipulates external state 5 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def self.find_team_participants(assignment_id, user_id)
+    TeamsParticipant.joins('INNER JOIN teams ON teams_participants.team_id = teams.id')
+             .select('teams.id as t_id')
+             .where('teams.parent_id = ? and teams_participants.user_id = ?', assignment_id, user_id)
+  end
+```
+
+#### 3. Information Expert
+
+- **Class/Module:** `SignedUpTeam`
+- **Line:** 47
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `find_user_signup_topics` manipulates external state 8 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -774,17 +1090,18 @@ def self.find_user_signup_topics(assignment_id, team_id)
   end
 ```
 
-#### 3. Information Expert
+#### 4. Information Expert
 
 - **Class/Module:** `SignedUpTeam`
 - **Line:** 55
-- **Confidence:** 75%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `release_topics_selected_by_team_for_assignment` manipulates external state 8 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -796,17 +1113,18 @@ def self.release_topics_selected_by_team_for_assignment(team_id, assignment_id)
       old_teams_signups.each do |old_teams_signup|
 ```
 
-#### 4. Overuse of Class Methods
+#### 5. Overuse of Class Methods
 
 - **Class/Module:** `SignedUpTeam`
 - **Line:** 1
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Class has 8 class methods but only 0 instance method(s). Consider using instance methods for better OO design.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** High ratio of class methods to instance methods suggests procedural design.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider refactoring to use instance methods with proper object initialization.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -829,13 +1147,14 @@ class SignedUpTeam
 
 - **Class/Module:** `TagPromptDeployment`
 - **Line:** 13
-- **Confidence:** 88%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `get_number_of_taggable_answers` manipulates external state 10 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -857,12 +1176,13 @@ def get_number_of_taggable_answers(user_id)
 - **Class/Module:** `Team`
 - **Line:** 1
 - **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Class has 27 methods (limit: 7). Consider splitting responsibilities.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Heuristic analysis indicates the class may have multiple responsibilities.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -877,6 +1197,7 @@ end
 - **Class/Module:** `Team`
 - **Line:** 1
 - **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Class `Team` exposes 11 public methods (limit: 10). Consider splitting the interface.
 - **Note:** This violation is in code that was changed in this PR
 
@@ -893,13 +1214,14 @@ end
 
 - **Class/Module:** `Team`
 - **Line:** 80
-- **Confidence:** 63%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `add_member` manipulates external state 6 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -914,14 +1236,38 @@ def add_member(user, _assignment_id = nil)
 #### 4. Information Expert
 
 - **Class/Module:** `Team`
+- **Line:** 110
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `copy_members` manipulates external state 5 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def copy_members(new_team)
+    members = TeamsParticipant.where(team_id: id)
+    members.each do |member|
+      t_user = TeamsParticipant.create(team_id: new_team.id, user_id: member.user_id)
+      parent = Object.const_get(parent_model).find(parent_id)
+      TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)
+```
+
+#### 5. Information Expert
+
+- **Class/Module:** `Team`
 - **Line:** 128
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `randomize_all_by_parent` manipulates external state 18 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -933,17 +1279,18 @@ def self.randomize_all_by_parent(parent, team_type, min_team_size)
     teams = Team.where(parent_id: parent.id, type: parent.class.to_s + 'Team').to_a
 ```
 
-#### 5. Information Expert
+#### 6. Information Expert
 
 - **Class/Module:** `Team`
 - **Line:** 150
-- **Confidence:** 88%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `create_team_from_single_users` manipulates external state 10 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -955,17 +1302,18 @@ def self.create_team_from_single_users(min_team_size, parent, team_type, users)
       TeamNode.create(parent_id: parent.id, node_object_id: team.id)
 ```
 
-#### 6. Information Expert
+#### 7. Information Expert
 
 - **Class/Module:** `Team`
 - **Line:** 167
-- **Confidence:** 81%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `assign_single_users_to_teams` manipulates external state 9 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -977,17 +1325,18 @@ def self.assign_single_users_to_teams(min_team_size, parent, teams, users)
         team.add_member(users.first, parent.id)
 ```
 
-#### 7. Information Expert
+#### 8. Information Expert
 
 - **Class/Module:** `Team`
 - **Line:** 204
-- **Confidence:** 63%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `import` manipulates external state 6 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -999,17 +1348,41 @@ def self.import(row_hash, id, options, teamtype)
       team_exists = !team.nil?
 ```
 
-#### 8. Information Expert
+#### 9. Information Expert
+
+- **Class/Module:** `Team`
+- **Line:** 228
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `handle_duplicate` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def self.handle_duplicate(team, name, id, handle_dups, teamtype)
+    return name if team.nil? # no duplicate
+    return nil if handle_dups == 'ignore' # ignore: do not create the new team
+
+    if handle_dups == 'rename' # rename: rename new team
+      if teamtype.is_a?(CourseTeam)
+```
+
+#### 10. Information Expert
 
 - **Class/Module:** `Team`
 - **Line:** 248
-- **Confidence:** 81%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `export` manipulates external state 9 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -1021,12 +1394,78 @@ def self.export(csv, parent_id, options, teamtype)
     end
 ```
 
+#### 11. Information Expert
+
+- **Class/Module:** `Team`
+- **Line:** 269
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `create_team_and_node` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def self.create_team_and_node(id)
+    parent = parent_model id # current_task will be either a course object or an assignment object.
+    team_name = Team.generate_team_name(parent.name)
+    team = create(name: team_name, parent_id: id)
+    # new teamnode will have current_task.id as parent_id and team_id as node_object_id.
+    TeamNode.create(parent_id: id, node_object_id: team.id)
+```
+
+#### 12. Information Expert
+
+- **Class/Module:** `Team`
+- **Line:** 316
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `find_team_participants` manipulates external state 5 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def self.find_team_participants(assignment_id, user_id)
+    TeamsParticipant.joins('INNER JOIN teams ON teams_participants.team_id = teams.id')
+             .select('teams.id as t_id')
+             .where('teams.parent_id = ? and teams_participants.user_id = ?', assignment_id, user_id)
+  end
+```
+
 ### app/models/team_user_node.rb
 
 **Status:** modified
 **Changes:** +5 / -5
 
-> No design principle violations detected.
+#### 1. Information Expert
+
+- **Class/Module:** `TeamUserNode`
+- **Line:** 13
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `get` manipulates external state 5 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def self.get(parent_id)
+    nodes = Node.joins('INNER JOIN teams_participants ON nodes.node_object_id = teams_participants.id')
+                .select('nodes.*')
+                .where("nodes.type = 'TeamUserNode'")
+    nodes.where('teams_participants.team_id = ?', parent_id) if parent_id
+  end
+```
 
 ### app/models/teams_participant.rb
 
@@ -1037,13 +1476,14 @@ def self.export(csv, parent_id, options, teamtype)
 
 - **Class/Module:** `TeamsParticipant`
 - **Line:** 1
-- **Confidence:** 67%
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
 - **Reason:** Class has 8 methods (limit: 7). Consider splitting responsibilities.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Heuristic analysis indicates the class may have multiple responsibilities.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -1093,7 +1533,27 @@ end
 **Status:** modified
 **Changes:** +2 / -2
 
-> No design principle violations detected.
+#### 1. Information Expert
+
+- **Class/Module:** `CreateTeamUserNodes`
+- **Line:** 2
+- **Confidence:** 60%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `up` manipulates external state 4 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def self.up
+    begin
+      remove_column :teams_participants, :assignment_id
+    rescue StandardError
+    end
+```
 
 ### db/migrate/20121018001330_change_teams_users_to_teams_participants.rb
 
@@ -1111,13 +1571,14 @@ end
 
 - **Class/Module:** `CreateParticipantScoreViews`
 - **Line:** 2
-- **Confidence:** 100%
+- **Confidence:** 95%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `up` manipulates external state 19 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -1173,13 +1634,14 @@ def self.up
 
 - **Class/Module:** `AddParticipantIdAndPopulate`
 - **Line:** 3
-- **Confidence:** 81%
+- **Confidence:** 80%
+- **Severity:** 🟡 Medium
 - **Reason:** Method `up` manipulates external state 9 times vs 0 local accesses.
 - **Note:** This violation is in code that was changed in this PR
 
-**Analysis:** Method appears to have 'feature envy' - it manipulates external state more than its own.
+**Analysis:** Heuristic validation based on static analysis signals.
 
-**Suggestion:** Consider moving this method to the class whose data it primarily uses.
+**Suggestion:** Review the design principle and refactor accordingly.
 
 **Code Context:**
 ```ruby
@@ -1203,7 +1665,28 @@ def up
 **Status:** added
 **Changes:** +28 / -0
 
-> No design principle violations detected.
+#### 1. Information Expert
+
+- **Class/Module:** `AddParticipantIdToTeamsParticipants`
+- **Line:** 5
+- **Confidence:** 75%
+- **Severity:** 🟡 Medium
+- **Reason:** Method `up` manipulates external state 5 times vs 0 local accesses.
+- **Note:** This violation is in code that was changed in this PR
+
+**Analysis:** Heuristic validation based on static analysis signals.
+
+**Suggestion:** Review the design principle and refactor accordingly.
+
+**Code Context:**
+```ruby
+def up
+      unless column_exists?(:teams_participants, :participant_id)
+        add_column :teams_participants, :participant_id, :integer
+        add_index  :teams_participants, :participant_id, algorithm: :concurrently
+  
+        # back‐fill: for each row, find the Participant whose user_id = old user_id
+```
 
 ### db/migrate/20240320000003_remove_user_id_from_teams_participants.rb
 
@@ -1494,4 +1977,4 @@ def up
 
 ---
 
-*Report generated at 2026-02-04T19:15:44-05:00*
+*Report generated at 2026-02-16T11:32:35-05:00*

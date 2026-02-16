@@ -11,24 +11,25 @@
   "summary": {
     "pr_title": "E2500 refactor student teams functionality",
     "files_analyzed": 97,
-    "files_with_violations": 21,
-    "total_violations": 38,
-    "violations_in_changed_code": 38,
+    "files_with_violations": 26,
+    "total_violations": 59,
+    "violations_in_changed_code": 59,
     "violations_by_type": {
-      "INFORMATION_EXPERT": 32,
+      "INFORMATION_EXPERT": 47,
+      "LAW_OF_DEMETER": 6,
       "SRP": 4,
       "OVERUSE_CLASS_METHODS": 1,
       "ISP": 1
     },
-    "high_severity_count": 19,
+    "high_severity_count": 23,
     "report_mode": "changed_code_only"
   },
   "files_analyzed": 97,
-  "total_violations": 38,
+  "total_violations": 59,
   "violations": [
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_lottery_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_lottery_controller.rb",
       "class": "LotteryController",
       "method": "create_new_teams_for_bidding_response",
       "score": 0.75,
@@ -46,9 +47,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -61,7 +66,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_participants_controller.rb",
       "class": "ParticipantsController",
       "method": "get_user_info",
       "score": 0.625,
@@ -79,9 +84,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": true,
@@ -98,7 +107,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_participants_controller.rb",
       "class": "ParticipantsController",
       "method": "get_signup_topics_for_assignment",
       "score": 0.625,
@@ -116,9 +125,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -135,7 +148,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_review_mapping_controller.rb",
       "class": "ReviewMappingController",
       "method": "add_reviewer",
       "score": 1.0,
@@ -153,9 +166,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -168,7 +185,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_review_mapping_controller.rb",
       "class": "ReviewMappingController",
       "method": "automatic_review_mapping",
       "score": 1.0,
@@ -186,9 +203,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -201,7 +222,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_review_mapping_controller.rb",
       "class": "ReviewMappingController",
       "method": "peer_review_strategy",
       "score": 1.0,
@@ -219,9 +240,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -233,8 +258,80 @@
       }
     },
     {
+      "type": "LAW_OF_DEMETER",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+      "class": "SignUpSheetController",
+      "method": "delete_signup_as_instructor",
+      "score": 0.625,
+      "reason": "Method `delete_signup_as_instructor` contains a call chain of length 4: `participant.team.submitted_files.empty`",
+      "location": {
+        "line": 290
+      },
+      "context": "    if !participant.team.submitted_files.empty? || !participant.team.hyperlinks.empty?\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+        "config": {
+          "enabled": true,
+          "max_chain": 3,
+          "ignore_common_chains": true
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 6,
+        "lines_deleted": 6,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "LAW_OF_DEMETER",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+      "class": "SignUpSheetController",
+      "method": "delete_signup_as_instructor",
+      "score": 0.625,
+      "reason": "Method `delete_signup_as_instructor` contains a call chain of length 4: `participant.team.hyperlinks.empty`",
+      "location": {
+        "line": 290
+      },
+      "context": "    if !participant.team.submitted_files.empty? || !participant.team.hyperlinks.empty?\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+        "config": {
+          "enabled": true,
+          "max_chain": 3,
+          "ignore_common_chains": true
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 6,
+        "lines_deleted": 6,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
       "class": "SignUpSheetController",
       "method": "delete_signup_as_instructor",
       "score": 1.0,
@@ -252,9 +349,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -267,7 +368,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
       "class": "SignUpSheetController",
       "method": "switch_original_topic_to_approved_suggested_topic",
       "score": 0.6875,
@@ -285,9 +386,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -300,7 +405,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_student_teams_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_student_teams_controller.rb",
       "class": "StudentTeamsController",
       "method": "remove_participant",
       "score": 0.75,
@@ -318,9 +423,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -337,7 +446,7 @@
     },
     {
       "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
       "class": "TeamsParticipantsController",
       "method": null,
       "score": 0.5714285714285714,
@@ -356,9 +465,13 @@
           "min_methods_to_check": 3
         }
       },
-      "confidence": 0.6714285714285714,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -380,7 +493,7 @@
     },
     {
       "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
       "class": "TeamsParticipantsController",
       "method": null,
       "score": 0.6666666666666666,
@@ -399,9 +512,13 @@
           "min_methods_to_check": 3
         }
       },
-      "confidence": 0.7666666666666666,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Review the class responsibilities and consider splitting into focused classes.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -422,8 +539,53 @@
       }
     },
     {
+      "type": "LAW_OF_DEMETER",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
+      "class": "TeamsParticipantsController",
+      "method": "create",
+      "score": 0.625,
+      "reason": "Method `create` contains a call chain of length 4: `tp.errors.full_messages.to_sentence`",
+      "location": {
+        "line": 17
+      },
+      "context": "      flash.now[:error] = tp.errors.full_messages.to_sentence\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+        "config": {
+          "enabled": true,
+          "max_chain": 3,
+          "ignore_common_chains": true
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": true,
+      "diff_context": {
+        "lines_added": 71,
+        "lines_deleted": 0,
+        "methods_added": [
+          "index",
+          "new",
+          "create",
+          "destroy",
+          "delete_selected",
+          "set_team",
+          "set_member",
+          "join_params"
+        ],
+        "methods_removed": []
+      }
+    },
+    {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
       "class": "TeamsParticipantsController",
       "method": "create",
       "score": 1.0,
@@ -441,9 +603,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": true,
@@ -465,7 +631,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_assignment_helper.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_assignment_helper.rb",
       "class": "AssignmentHelper",
       "method": "get_data_for_list_submissions",
       "score": 0.8125,
@@ -483,9 +649,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -497,8 +667,44 @@
       }
     },
     {
+      "type": "LAW_OF_DEMETER",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
+      "class": "SignUpSheetHelper",
+      "method": "render_participant_info",
+      "score": 0.625,
+      "reason": "Method `render_participant_info` contains a call chain of length 4: `participant.team.teams_participants.size`",
+      "location": {
+        "line": 59
+      },
+      "context": "        if participant.team.teams_participants.size == 0\n          participant.team.destroy\n          html += '<a href=\"/sign_up_sheet/delete_signup_as_instructor?' + 'id='+ participant.team_id.to_s + '&topic_id=' + topic.id.to_s + '\">'\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+        "config": {
+          "enabled": true,
+          "max_chain": 3,
+          "ignore_common_chains": true
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 7,
+        "lines_deleted": 7,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
       "class": "SignUpSheetHelper",
       "method": "get_intelligent_topic_row",
       "score": 0.9375,
@@ -516,9 +722,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.9375,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -531,7 +741,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
       "class": "SignUpSheetHelper",
       "method": "render_participant_info",
       "score": 1.0,
@@ -549,9 +759,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -564,7 +778,84 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_participant.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_mailers_mail_worker.rb",
+      "class": "MailWorker",
+      "method": "drop_outstanding_reviews",
+      "score": 0.5625,
+      "reason": "Method `drop_outstanding_reviews` manipulates external state 5 times vs 0 local accesses.",
+      "location": {
+        "line": 80
+      },
+      "context": "  def drop_outstanding_reviews\n    reviews = ResponseMap.where(reviewed_object_id: assignment_id)\n    reviews.each do |review|\n      review_has_began = Response.where(map_id: review.id)\n      if review_has_began.size.zero?\n        review_to_drop = ResponseMap.where(id: review.id)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 1,
+        "lines_deleted": 1,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "LAW_OF_DEMETER",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_participant.rb",
+      "class": "AssignmentParticipant",
+      "method": "review_file_path",
+      "score": 0.625,
+      "reason": "Method `review_file_path` contains a call chain of length 4: `participant.team.directory_num.to_s`",
+      "location": {
+        "line": 171
+      },
+      "context": "      return no_team_path if participant.team.nil?\n    assignment.path + '/' + participant.team.directory_num.to_s + '_review' + '/' + response_map_id.to_s\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+        "config": {
+          "enabled": true,
+          "max_chain": 3,
+          "ignore_common_chains": true
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 5,
+        "lines_deleted": 5,
+        "methods_added": [
+          "team_participant"
+        ],
+        "methods_removed": [
+          "team_user"
+        ]
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_participant.rb",
       "class": "AssignmentParticipant",
       "method": "review_file_path",
       "score": 1.0,
@@ -582,9 +873,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -601,7 +896,44 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_team.rb",
+      "class": "AssignmentTeam",
+      "method": "create_new_team",
+      "score": 0.0,
+      "reason": "Method `create_new_team` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 283
+      },
+      "context": "  def create_new_team(user_id, signuptopic)\n    t_user = TeamsParticipant.create(team_id: id, user_id: user_id)\n    SignedUpTeam.create(topic_id: signuptopic.id, team_id: id, is_waitlisted: 0)\n    parent = TeamNode.create(parent_id: signuptopic.assignment_id, node_object_id: id)\n    TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)\n  end\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 6,
+        "lines_deleted": 6,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_team.rb",
       "class": "AssignmentTeam",
       "method": "team",
       "score": 0.6875,
@@ -619,9 +951,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -634,7 +970,44 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_cake.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_cake.rb",
+      "class": "Cake",
+      "method": "get_total_score_for_question",
+      "score": 0.0,
+      "reason": "Method `get_total_score_for_question` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 96
+      },
+      "context": "  def get_total_score_for_question(review_type, question_id, participant_id, assignment_id, reviewee_id)\n    # get the reviewer's team id for the currently answered question\n    team_id = Team.joins([:teams_participants, teams_participants: [{ user: :participants }]]).where('participants.id = ? and teams.parent_id in (?)', participant_id, assignment_id).first\n    team_id = team_id.id if team_id\n    if review_type == 'TeammateReviewResponseMap'\n      answers_for_team_members = get_answers_for_teammatereview(team_id, question_id, participant_id, assignment_id, reviewee_id)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_cake.rb",
       "class": "Cake",
       "method": "get_answers_for_teammatereview",
       "score": 0.6875,
@@ -652,9 +1025,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -667,7 +1044,81 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentor_management.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_cake.rb",
+      "class": "Cake",
+      "method": "calculate_total_score",
+      "score": 0.0,
+      "reason": "Method `calculate_total_score` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 116
+      },
+      "context": "  def calculate_total_score(question_answers)\n    question_score = 0.0\n    question_answers.each do |question_answer|\n      # calculate score per question\n      unless question_answer.answer.nil?\n        question_score += question_answer.answer\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_course_team.rb",
+      "class": "CourseTeam",
+      "method": "add_member",
+      "score": 0.0,
+      "reason": "Method `add_member` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 70
+      },
+      "context": "  def add_member(user, _id = nil)\n    raise \"The user \\\"#{user.name}\\\" is already a member of the team, \\\"#{name}\\\"\" if user?(user)\n\n    t_user = TeamsParticipant.create(user_id: user.id, team_id: id)\n    parent = TeamNode.find_by(node_object_id: id)\n    TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 1,
+        "lines_deleted": 1,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentor_management.rb",
       "class": "MentorManagement",
       "method": "assign_mentor",
       "score": 0.6875,
@@ -685,9 +1136,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -700,7 +1155,80 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentored_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentor_management.rb",
+      "class": "MentorManagement",
+      "method": "zip_mentors_with_team_count",
+      "score": 0.0,
+      "reason": "Method `zip_mentors_with_team_count` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 124
+      },
+      "context": "  def self.zip_mentors_with_team_count(assignment_id)\n    mentor_ids = mentors_for_assignment(assignment_id).pluck(:user_id)\n    return [] if mentor_ids.empty?\n    team_counts = {}\n    mentor_ids.each { |id| team_counts[id] = 0 }\n    #E2351 removed (:team_id) after .count to fix balancing algorithm\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "LAW_OF_DEMETER",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentored_team.rb",
+      "class": "MentoredTeam",
+      "method": "import_team_members",
+      "score": 0.625,
+      "reason": "Method `import_team_members` contains a call chain of length 4: `teammate.to_s.strip.empty`",
+      "location": {
+        "line": 22
+      },
+      "context": "          if teammate.to_s.strip.empty?\n          user = User.find_by(name: teammate.to_s)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+        "config": {
+          "enabled": true,
+          "max_chain": 3,
+          "ignore_common_chains": true
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentored_team.rb",
       "class": "MentoredTeam",
       "method": "add_member",
       "score": 0.625,
@@ -718,9 +1246,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -733,7 +1265,44 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_participant.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentored_team.rb",
+      "class": "MentoredTeam",
+      "method": "import_team_members",
+      "score": 0.5625,
+      "reason": "Method `import_team_members` manipulates external state 5 times vs 0 local accesses.",
+      "location": {
+        "line": 22
+      },
+      "context": "    def import_team_members(row_hash)\n        row_hash[:teammembers].each_with_index do |teammate, _index|\n          if teammate.to_s.strip.empty?\n            next\n          end\n          user = User.find_by(name: teammate.to_s)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_participant.rb",
       "class": "Participant",
       "method": "force_delete",
       "score": 0.625,
@@ -751,9 +1320,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -766,7 +1339,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_sign_up_topic.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_sign_up_topic.rb",
       "class": "SignUpTopic",
       "method": "import",
       "score": 0.625,
@@ -784,9 +1357,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -799,7 +1376,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
       "class": "SignedUpTeam",
       "method": "find_team_participants",
       "score": 1.0,
@@ -817,9 +1394,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": true,
@@ -836,7 +1417,48 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
+      "class": "SignedUpTeam",
+      "method": "find_team_participants",
+      "score": 0.5625,
+      "reason": "Method `find_team_participants` manipulates external state 5 times vs 0 local accesses.",
+      "location": {
+        "line": 41
+      },
+      "context": "  def self.find_team_participants(assignment_id, user_id)\n    TeamsParticipant.joins('INNER JOIN teams ON teams_participants.team_id = teams.id')\n             .select('teams.id as t_id')\n             .where('teams.parent_id = ? and teams_participants.user_id = ?', assignment_id, user_id)\n  end\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": true,
+      "diff_context": {
+        "lines_added": 6,
+        "lines_deleted": 6,
+        "methods_added": [
+          "self"
+        ],
+        "methods_removed": [
+          "self"
+        ]
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
       "class": "SignedUpTeam",
       "method": "find_user_signup_topics",
       "score": 0.75,
@@ -854,9 +1476,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": true,
@@ -873,7 +1499,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
       "class": "SignedUpTeam",
       "method": "release_topics_selected_by_team_for_assignment",
       "score": 0.75,
@@ -891,9 +1517,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": false,
       "in_modified_method": true,
@@ -910,7 +1540,7 @@
     },
     {
       "type": "OVERUSE_CLASS_METHODS",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
       "class": "SignedUpTeam",
       "method": null,
       "score": 1.0,
@@ -928,9 +1558,13 @@
           "class_to_instance_ratio": 3.0
         }
       },
-      "confidence": 1.0,
-      "justification": "High ratio of class methods to instance methods suggests procedural design.",
-      "suggestion": "Consider refactoring to use instance methods with proper object initialization.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": false,
       "in_modified_method": true,
@@ -947,7 +1581,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_tag_prompt_deployment.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_tag_prompt_deployment.rb",
       "class": "TagPromptDeployment",
       "method": "get_number_of_taggable_answers",
       "score": 0.875,
@@ -965,9 +1599,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -980,7 +1618,7 @@
     },
     {
       "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": null,
       "score": 1.0,
@@ -1000,8 +1638,12 @@
         }
       },
       "confidence": 0.95,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1018,7 +1660,7 @@
     },
     {
       "type": "ISP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": null,
       "score": 0.55,
@@ -1032,12 +1674,17 @@
         "config": {
           "enabled": true,
           "max_module_methods": 6,
-          "max_public_methods": 10
+          "max_public_methods": 10,
+          "max_interface_methods": 6
         }
       },
       "confidence": 0.75,
       "justification": "Heuristic fallback confirmation based on strong static signals.",
       "suggestion": "Extract collaborators and follow the cited principle.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1054,7 +1701,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": "add_member",
       "score": 0.625,
@@ -1072,9 +1719,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1091,7 +1742,48 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+      "class": "Team",
+      "method": "copy_members",
+      "score": 0.5625,
+      "reason": "Method `copy_members` manipulates external state 5 times vs 0 local accesses.",
+      "location": {
+        "line": 110
+      },
+      "context": "  def copy_members(new_team)\n    members = TeamsParticipant.where(team_id: id)\n    members.each do |member|\n      t_user = TeamsParticipant.create(team_id: new_team.id, user_id: member.user_id)\n      parent = Object.const_get(parent_model).find(parent_id)\n      TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 19,
+        "lines_deleted": 19,
+        "methods_added": [
+          "self"
+        ],
+        "methods_removed": [
+          "self"
+        ]
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": "randomize_all_by_parent",
       "score": 1.0,
@@ -1109,9 +1801,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": true,
@@ -1128,7 +1824,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": "create_team_from_single_users",
       "score": 0.875,
@@ -1146,9 +1842,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": false,
       "in_modified_method": true,
@@ -1165,7 +1865,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": "assign_single_users_to_teams",
       "score": 0.8125,
@@ -1183,9 +1883,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": false,
       "in_modified_method": true,
@@ -1202,7 +1906,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": "import",
       "score": 0.625,
@@ -1220,9 +1924,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": true,
@@ -1239,7 +1947,48 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+      "class": "Team",
+      "method": "handle_duplicate",
+      "score": 0.0,
+      "reason": "Method `handle_duplicate` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 228
+      },
+      "context": "  def self.handle_duplicate(team, name, id, handle_dups, teamtype)\n    return name if team.nil? # no duplicate\n    return nil if handle_dups == 'ignore' # ignore: do not create the new team\n\n    if handle_dups == 'rename' # rename: rename new team\n      if teamtype.is_a?(CourseTeam)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": false,
+      "in_modified_method": true,
+      "diff_context": {
+        "lines_added": 19,
+        "lines_deleted": 19,
+        "methods_added": [
+          "self"
+        ],
+        "methods_removed": [
+          "self"
+        ]
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
       "class": "Team",
       "method": "export",
       "score": 0.8125,
@@ -1257,9 +2006,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": true,
@@ -1275,8 +2028,127 @@
       }
     },
     {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+      "class": "Team",
+      "method": "create_team_and_node",
+      "score": 0.0,
+      "reason": "Method `create_team_and_node` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 269
+      },
+      "context": "  def self.create_team_and_node(id)\n    parent = parent_model id # current_task will be either a course object or an assignment object.\n    team_name = Team.generate_team_name(parent.name)\n    team = create(name: team_name, parent_id: id)\n    # new teamnode will have current_task.id as parent_id and team_id as node_object_id.\n    TeamNode.create(parent_id: id, node_object_id: team.id)\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": false,
+      "in_modified_method": true,
+      "diff_context": {
+        "lines_added": 19,
+        "lines_deleted": 19,
+        "methods_added": [
+          "self"
+        ],
+        "methods_removed": [
+          "self"
+        ]
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+      "class": "Team",
+      "method": "find_team_participants",
+      "score": 0.5625,
+      "reason": "Method `find_team_participants` manipulates external state 5 times vs 0 local accesses.",
+      "location": {
+        "line": 316
+      },
+      "context": "  def self.find_team_participants(assignment_id, user_id)\n    TeamsParticipant.joins('INNER JOIN teams ON teams_participants.team_id = teams.id')\n             .select('teams.id as t_id')\n             .where('teams.parent_id = ? and teams_participants.user_id = ?', assignment_id, user_id)\n  end\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": true,
+      "diff_context": {
+        "lines_added": 19,
+        "lines_deleted": 19,
+        "methods_added": [
+          "self"
+        ],
+        "methods_removed": [
+          "self"
+        ]
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team_user_node.rb",
+      "class": "TeamUserNode",
+      "method": "get",
+      "score": 0.5625,
+      "reason": "Method `get` manipulates external state 5 times vs 0 local accesses.",
+      "location": {
+        "line": 13
+      },
+      "context": "  def self.get(parent_id)\n    nodes = Node.joins('INNER JOIN teams_participants ON nodes.node_object_id = teams_participants.id')\n                .select('nodes.*')\n                .where(\"nodes.type = 'TeamUserNode'\")\n    nodes.where('teams_participants.team_id = ?', parent_id) if parent_id\n  end\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 5,
+        "lines_deleted": 5,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
       "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_teams_participant.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_teams_participant.rb",
       "class": "TeamsParticipant",
       "method": null,
       "score": 0.5714285714285714,
@@ -1295,9 +2167,13 @@
           "min_methods_to_check": 3
         }
       },
-      "confidence": 0.6714285714285714,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1319,7 +2195,44 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20131103014327_create_participant_score_views.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_066_create_team_user_nodes.rb",
+      "class": "CreateTeamUserNodes",
+      "method": "up",
+      "score": 0.0,
+      "reason": "Method `up` manipulates external state 4 times vs 0 local accesses.",
+      "location": {
+        "line": 2
+      },
+      "context": "  def self.up\n    begin\n      remove_column :teams_participants, :assignment_id\n    rescue StandardError\n    end\n\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.6,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_20131103014327_create_participant_score_views.rb",
       "class": "CreateParticipantScoreViews",
       "method": "up",
       "score": 1.0,
@@ -1337,9 +2250,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.95,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1352,7 +2269,7 @@
     },
     {
       "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20230415194444_add_participant_id_and_populate.rb",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_20230415194444_add_participant_id_and_populate.rb",
       "class": "AddParticipantIdAndPopulate",
       "method": "up",
       "score": 0.8125,
@@ -1370,9 +2287,13 @@
           "tolerance": 1
         }
       },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "confidence": 0.8,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1380,6 +2301,46 @@
         "lines_added": 6,
         "lines_deleted": 6,
         "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "INFORMATION_EXPERT",
+      "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_20240320000002_add_participant_id_to_teams_participants.rb",
+      "class": "AddParticipantIdToTeamsParticipants",
+      "method": "up",
+      "score": 0.5625,
+      "reason": "Method `up` manipulates external state 5 times vs 0 local accesses.",
+      "location": {
+        "line": 5
+      },
+      "context": "    def up\n      unless column_exists?(:teams_participants, :participant_id)\n        add_column :teams_participants, :participant_id, :integer\n        add_index  :teams_participants, :participant_id, algorithm: :concurrently\n  \n        # back‐fill: for each row, find the Participant whose user_id = old user_id\n",
+      "metadata": {
+        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+        "config": {
+          "enabled": true,
+          "min_external_calls": 4,
+          "external_to_local_ratio": 2.0,
+          "tolerance": 1
+        }
+      },
+      "confidence": 0.75,
+      "justification": "Heuristic validation based on static analysis signals.",
+      "suggestion": "Review the design principle and refactor accordingly.",
+      "severity": "medium",
+      "ai_metadata": {
+        "model": "heuristic"
+      },
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": true,
+      "diff_context": {
+        "lines_added": 28,
+        "lines_deleted": 0,
+        "methods_added": [
+          "up",
+          "down"
+        ],
         "methods_removed": []
       }
     }
@@ -1394,7 +2355,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/grades_controller.rb",
@@ -1405,7 +2367,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/invitations_controller.rb",
@@ -1416,7 +2379,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/join_team_requests_controller.rb",
@@ -1427,7 +2391,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/lottery_controller.rb",
@@ -1441,7 +2406,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_lottery_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_lottery_controller.rb",
           "class": "LotteryController",
           "method": "create_new_teams_for_bidding_response",
           "score": 0.75,
@@ -1459,9 +2424,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1472,7 +2441,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/pair_programming_controller.rb",
@@ -1483,7 +2453,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/participants_controller.rb",
@@ -1497,7 +2468,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_participants_controller.rb",
           "class": "ParticipantsController",
           "method": "get_user_info",
           "score": 0.625,
@@ -1515,9 +2486,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": true,
@@ -1534,7 +2509,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_participants_controller.rb",
           "class": "ParticipantsController",
           "method": "get_signup_topics_for_assignment",
           "score": 0.625,
@@ -1552,9 +2527,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1569,7 +2548,8 @@
             ]
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/popup_controller.rb",
@@ -1580,7 +2560,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/review_mapping_controller.rb",
@@ -1594,7 +2575,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_review_mapping_controller.rb",
           "class": "ReviewMappingController",
           "method": "add_reviewer",
           "score": 1.0,
@@ -1612,9 +2593,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1627,7 +2612,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_review_mapping_controller.rb",
           "class": "ReviewMappingController",
           "method": "automatic_review_mapping",
           "score": 1.0,
@@ -1645,9 +2630,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1660,7 +2649,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_review_mapping_controller.rb",
           "class": "ReviewMappingController",
           "method": "peer_review_strategy",
           "score": 1.0,
@@ -1678,9 +2667,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1691,7 +2684,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/sign_up_sheet_controller.rb",
@@ -1701,11 +2695,83 @@
         "lines_added": 6,
         "lines_deleted": 6
       },
-      "violations_count": 2,
+      "violations_count": 4,
       "violations": [
         {
+          "type": "LAW_OF_DEMETER",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+          "class": "SignUpSheetController",
+          "method": "delete_signup_as_instructor",
+          "score": 0.625,
+          "reason": "Method `delete_signup_as_instructor` contains a call chain of length 4: `participant.team.submitted_files.empty`",
+          "location": {
+            "line": 290
+          },
+          "context": "    if !participant.team.submitted_files.empty? || !participant.team.hyperlinks.empty?\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+            "config": {
+              "enabled": true,
+              "max_chain": 3,
+              "ignore_common_chains": true
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 6,
+            "lines_deleted": 6,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "LAW_OF_DEMETER",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+          "class": "SignUpSheetController",
+          "method": "delete_signup_as_instructor",
+          "score": 0.625,
+          "reason": "Method `delete_signup_as_instructor` contains a call chain of length 4: `participant.team.hyperlinks.empty`",
+          "location": {
+            "line": 290
+          },
+          "context": "    if !participant.team.submitted_files.empty? || !participant.team.hyperlinks.empty?\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+            "config": {
+              "enabled": true,
+              "max_chain": 3,
+              "ignore_common_chains": true
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 6,
+            "lines_deleted": 6,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
           "class": "SignUpSheetController",
           "method": "delete_signup_as_instructor",
           "score": 1.0,
@@ -1723,9 +2789,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1738,7 +2808,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
           "class": "SignUpSheetController",
           "method": "switch_original_topic_to_approved_suggested_topic",
           "score": 0.6875,
@@ -1756,9 +2826,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1769,7 +2843,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/student_teams_controller.rb",
@@ -1783,7 +2858,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_student_teams_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_student_teams_controller.rb",
           "class": "StudentTeamsController",
           "method": "remove_participant",
           "score": 0.75,
@@ -1801,9 +2876,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1818,7 +2897,8 @@
             ]
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/suggestion_controller.rb",
@@ -1829,7 +2909,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/teams_controller.rb",
@@ -1840,7 +2921,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/teams_participants_controller.rb",
@@ -1850,11 +2932,11 @@
         "lines_added": 71,
         "lines_deleted": 0
       },
-      "violations_count": 3,
+      "violations_count": 4,
       "violations": [
         {
           "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
           "class": "TeamsParticipantsController",
           "method": null,
           "score": 0.5714285714285714,
@@ -1873,9 +2955,13 @@
               "min_methods_to_check": 3
             }
           },
-          "confidence": 0.6714285714285714,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1897,7 +2983,7 @@
         },
         {
           "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
           "class": "TeamsParticipantsController",
           "method": null,
           "score": 0.6666666666666666,
@@ -1916,9 +3002,13 @@
               "min_methods_to_check": 3
             }
           },
-          "confidence": 0.7666666666666666,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Review the class responsibilities and consider splitting into focused classes.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -1939,8 +3029,53 @@
           }
         },
         {
+          "type": "LAW_OF_DEMETER",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
+          "class": "TeamsParticipantsController",
+          "method": "create",
+          "score": 0.625,
+          "reason": "Method `create` contains a call chain of length 4: `tp.errors.full_messages.to_sentence`",
+          "location": {
+            "line": 17
+          },
+          "context": "      flash.now[:error] = tp.errors.full_messages.to_sentence\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+            "config": {
+              "enabled": true,
+              "max_chain": 3,
+              "ignore_common_chains": true
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": true,
+          "diff_context": {
+            "lines_added": 71,
+            "lines_deleted": 0,
+            "methods_added": [
+              "index",
+              "new",
+              "create",
+              "destroy",
+              "delete_selected",
+              "set_team",
+              "set_member",
+              "join_params"
+            ],
+            "methods_removed": []
+          }
+        },
+        {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_controllers_teams_participants_controller.rb",
           "class": "TeamsParticipantsController",
           "method": "create",
           "score": 1.0,
@@ -1958,9 +3093,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": true,
@@ -1980,7 +3119,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/teams_users_controller.rb",
@@ -1991,7 +3131,8 @@
         "lines_deleted": 112
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/users_controller.rb",
@@ -2002,7 +3143,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/assignment_helper.rb",
@@ -2016,7 +3158,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_assignment_helper.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_assignment_helper.rb",
           "class": "AssignmentHelper",
           "method": "get_data_for_list_submissions",
           "score": 0.8125,
@@ -2034,9 +3176,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2047,7 +3193,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/manage_team_helper.rb",
@@ -2058,7 +3205,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/review_mapping_helper.rb",
@@ -2069,7 +3217,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/sign_up_sheet_helper.rb",
@@ -2079,11 +3228,47 @@
         "lines_added": 7,
         "lines_deleted": 7
       },
-      "violations_count": 2,
+      "violations_count": 3,
       "violations": [
         {
+          "type": "LAW_OF_DEMETER",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
+          "class": "SignUpSheetHelper",
+          "method": "render_participant_info",
+          "score": 0.625,
+          "reason": "Method `render_participant_info` contains a call chain of length 4: `participant.team.teams_participants.size`",
+          "location": {
+            "line": 59
+          },
+          "context": "        if participant.team.teams_participants.size == 0\n          participant.team.destroy\n          html += '<a href=\"/sign_up_sheet/delete_signup_as_instructor?' + 'id='+ participant.team_id.to_s + '&topic_id=' + topic.id.to_s + '\">'\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+            "config": {
+              "enabled": true,
+              "max_chain": 3,
+              "ignore_common_chains": true
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 7,
+            "lines_deleted": 7,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
           "class": "SignUpSheetHelper",
           "method": "get_intelligent_topic_row",
           "score": 0.9375,
@@ -2101,9 +3286,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.9375,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2116,7 +3305,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
           "class": "SignUpSheetHelper",
           "method": "render_participant_info",
           "score": 1.0,
@@ -2134,9 +3323,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2147,7 +3340,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/teams_participants_helper.rb",
@@ -2158,7 +3352,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/teams_users_helper.rb",
@@ -2169,7 +3364,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/mailers/mail_worker.rb",
@@ -2179,8 +3375,47 @@
         "lines_added": 1,
         "lines_deleted": 1
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_mailers_mail_worker.rb",
+          "class": "MailWorker",
+          "method": "drop_outstanding_reviews",
+          "score": 0.5625,
+          "reason": "Method `drop_outstanding_reviews` manipulates external state 5 times vs 0 local accesses.",
+          "location": {
+            "line": 80
+          },
+          "context": "  def drop_outstanding_reviews\n    reviews = ResponseMap.where(reviewed_object_id: assignment_id)\n    reviews.each do |review|\n      review_has_began = Response.where(map_id: review.id)\n      if review_has_began.size.zero?\n        review_to_drop = ResponseMap.where(id: review.id)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 1,
+            "lines_deleted": 1,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/assignment.rb",
@@ -2191,7 +3426,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/assignment_participant.rb",
@@ -2201,11 +3437,51 @@
         "lines_added": 5,
         "lines_deleted": 5
       },
-      "violations_count": 1,
+      "violations_count": 2,
       "violations": [
         {
+          "type": "LAW_OF_DEMETER",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_participant.rb",
+          "class": "AssignmentParticipant",
+          "method": "review_file_path",
+          "score": 0.625,
+          "reason": "Method `review_file_path` contains a call chain of length 4: `participant.team.directory_num.to_s`",
+          "location": {
+            "line": 171
+          },
+          "context": "      return no_team_path if participant.team.nil?\n    assignment.path + '/' + participant.team.directory_num.to_s + '_review' + '/' + response_map_id.to_s\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+            "config": {
+              "enabled": true,
+              "max_chain": 3,
+              "ignore_common_chains": true
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 5,
+            "lines_deleted": 5,
+            "methods_added": [
+              "team_participant"
+            ],
+            "methods_removed": [
+              "team_user"
+            ]
+          }
+        },
+        {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_participant.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_participant.rb",
           "class": "AssignmentParticipant",
           "method": "review_file_path",
           "score": 1.0,
@@ -2223,9 +3499,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2240,7 +3520,8 @@
             ]
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/assignment_team.rb",
@@ -2250,11 +3531,48 @@
         "lines_added": 6,
         "lines_deleted": 6
       },
-      "violations_count": 1,
+      "violations_count": 2,
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_team.rb",
+          "class": "AssignmentTeam",
+          "method": "create_new_team",
+          "score": 0.0,
+          "reason": "Method `create_new_team` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 283
+          },
+          "context": "  def create_new_team(user_id, signuptopic)\n    t_user = TeamsParticipant.create(team_id: id, user_id: user_id)\n    SignedUpTeam.create(topic_id: signuptopic.id, team_id: id, is_waitlisted: 0)\n    parent = TeamNode.create(parent_id: signuptopic.assignment_id, node_object_id: id)\n    TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)\n  end\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 6,
+            "lines_deleted": 6,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_assignment_team.rb",
           "class": "AssignmentTeam",
           "method": "team",
           "score": 0.6875,
@@ -2272,9 +3590,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2285,7 +3607,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/cake.rb",
@@ -2295,11 +3618,48 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 1,
+      "violations_count": 3,
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_cake.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_cake.rb",
+          "class": "Cake",
+          "method": "get_total_score_for_question",
+          "score": 0.0,
+          "reason": "Method `get_total_score_for_question` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 96
+          },
+          "context": "  def get_total_score_for_question(review_type, question_id, participant_id, assignment_id, reviewee_id)\n    # get the reviewer's team id for the currently answered question\n    team_id = Team.joins([:teams_participants, teams_participants: [{ user: :participants }]]).where('participants.id = ? and teams.parent_id in (?)', participant_id, assignment_id).first\n    team_id = team_id.id if team_id\n    if review_type == 'TeammateReviewResponseMap'\n      answers_for_team_members = get_answers_for_teammatereview(team_id, question_id, participant_id, assignment_id, reviewee_id)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_cake.rb",
           "class": "Cake",
           "method": "get_answers_for_teammatereview",
           "score": 0.6875,
@@ -2317,9 +3677,50 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_cake.rb",
+          "class": "Cake",
+          "method": "calculate_total_score",
+          "score": 0.0,
+          "reason": "Method `calculate_total_score` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 116
+          },
+          "context": "  def calculate_total_score(question_answers)\n    question_score = 0.0\n    question_answers.each do |question_answer|\n      # calculate score per question\n      unless question_answer.answer.nil?\n        question_score += question_answer.answer\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2330,7 +3731,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/course_team.rb",
@@ -2340,8 +3742,47 @@
         "lines_added": 1,
         "lines_deleted": 1
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_course_team.rb",
+          "class": "CourseTeam",
+          "method": "add_member",
+          "score": 0.0,
+          "reason": "Method `add_member` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 70
+          },
+          "context": "  def add_member(user, _id = nil)\n    raise \"The user \\\"#{user.name}\\\" is already a member of the team, \\\"#{name}\\\"\" if user?(user)\n\n    t_user = TeamsParticipant.create(user_id: user.id, team_id: id)\n    parent = TeamNode.find_by(node_object_id: id)\n    TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 1,
+            "lines_deleted": 1,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/invitation.rb",
@@ -2352,7 +3793,8 @@
         "lines_deleted": 12
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/mentor_management.rb",
@@ -2362,11 +3804,11 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 1,
+      "violations_count": 2,
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentor_management.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentor_management.rb",
           "class": "MentorManagement",
           "method": "assign_mentor",
           "score": 0.6875,
@@ -2384,9 +3826,50 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentor_management.rb",
+          "class": "MentorManagement",
+          "method": "zip_mentors_with_team_count",
+          "score": 0.0,
+          "reason": "Method `zip_mentors_with_team_count` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 124
+          },
+          "context": "  def self.zip_mentors_with_team_count(assignment_id)\n    mentor_ids = mentors_for_assignment(assignment_id).pluck(:user_id)\n    return [] if mentor_ids.empty?\n    team_counts = {}\n    mentor_ids.each { |id| team_counts[id] = 0 }\n    #E2351 removed (:team_id) after .count to fix balancing algorithm\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2397,7 +3880,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/mentored_team.rb",
@@ -2407,11 +3891,47 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 1,
+      "violations_count": 3,
       "violations": [
         {
+          "type": "LAW_OF_DEMETER",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentored_team.rb",
+          "class": "MentoredTeam",
+          "method": "import_team_members",
+          "score": 0.625,
+          "reason": "Method `import_team_members` contains a call chain of length 4: `teammate.to_s.strip.empty`",
+          "location": {
+            "line": 22
+          },
+          "context": "          if teammate.to_s.strip.empty?\n          user = User.find_by(name: teammate.to_s)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::LawOfDemeterDetector",
+            "config": {
+              "enabled": true,
+              "max_chain": 3,
+              "ignore_common_chains": true
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentored_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentored_team.rb",
           "class": "MentoredTeam",
           "method": "add_member",
           "score": 0.625,
@@ -2429,9 +3949,50 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_mentored_team.rb",
+          "class": "MentoredTeam",
+          "method": "import_team_members",
+          "score": 0.5625,
+          "reason": "Method `import_team_members` manipulates external state 5 times vs 0 local accesses.",
+          "location": {
+            "line": 22
+          },
+          "context": "    def import_team_members(row_hash)\n        row_hash[:teammembers].each_with_index do |teammate, _index|\n          if teammate.to_s.strip.empty?\n            next\n          end\n          user = User.find_by(name: teammate.to_s)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2442,7 +4003,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/participant.rb",
@@ -2456,7 +4018,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_participant.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_participant.rb",
           "class": "Participant",
           "method": "force_delete",
           "score": 0.625,
@@ -2474,9 +4036,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2487,7 +4053,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/review_response_map.rb",
@@ -2498,7 +4065,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/sign_up_sheet.rb",
@@ -2509,7 +4077,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/sign_up_topic.rb",
@@ -2523,7 +4092,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_sign_up_topic.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_sign_up_topic.rb",
           "class": "SignUpTopic",
           "method": "import",
           "score": 0.625,
@@ -2541,9 +4110,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2554,7 +4127,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/signed_up_team.rb",
@@ -2564,11 +4138,11 @@
         "lines_added": 6,
         "lines_deleted": 6
       },
-      "violations_count": 4,
+      "violations_count": 5,
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
           "class": "SignedUpTeam",
           "method": "find_team_participants",
           "score": 1.0,
@@ -2586,9 +4160,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": true,
@@ -2605,7 +4183,48 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
+          "class": "SignedUpTeam",
+          "method": "find_team_participants",
+          "score": 0.5625,
+          "reason": "Method `find_team_participants` manipulates external state 5 times vs 0 local accesses.",
+          "location": {
+            "line": 41
+          },
+          "context": "  def self.find_team_participants(assignment_id, user_id)\n    TeamsParticipant.joins('INNER JOIN teams ON teams_participants.team_id = teams.id')\n             .select('teams.id as t_id')\n             .where('teams.parent_id = ? and teams_participants.user_id = ?', assignment_id, user_id)\n  end\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": true,
+          "diff_context": {
+            "lines_added": 6,
+            "lines_deleted": 6,
+            "methods_added": [
+              "self"
+            ],
+            "methods_removed": [
+              "self"
+            ]
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
           "class": "SignedUpTeam",
           "method": "find_user_signup_topics",
           "score": 0.75,
@@ -2623,9 +4242,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": true,
@@ -2642,7 +4265,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
           "class": "SignedUpTeam",
           "method": "release_topics_selected_by_team_for_assignment",
           "score": 0.75,
@@ -2660,9 +4283,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": false,
           "in_modified_method": true,
@@ -2679,7 +4306,7 @@
         },
         {
           "type": "OVERUSE_CLASS_METHODS",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_signed_up_team.rb",
           "class": "SignedUpTeam",
           "method": null,
           "score": 1.0,
@@ -2697,9 +4324,13 @@
               "class_to_instance_ratio": 3.0
             }
           },
-          "confidence": 1.0,
-          "justification": "High ratio of class methods to instance methods suggests procedural design.",
-          "suggestion": "Consider refactoring to use instance methods with proper object initialization.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": false,
           "in_modified_method": true,
@@ -2714,7 +4345,8 @@
             ]
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/tag_prompt_deployment.rb",
@@ -2728,7 +4360,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_tag_prompt_deployment.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_tag_prompt_deployment.rb",
           "class": "TagPromptDeployment",
           "method": "get_number_of_taggable_answers",
           "score": 0.875,
@@ -2746,9 +4378,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2759,7 +4395,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/team.rb",
@@ -2769,11 +4406,11 @@
         "lines_added": 19,
         "lines_deleted": 19
       },
-      "violations_count": 8,
+      "violations_count": 12,
       "violations": [
         {
           "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": null,
           "score": 1.0,
@@ -2793,8 +4430,12 @@
             }
           },
           "confidence": 0.95,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2811,7 +4452,7 @@
         },
         {
           "type": "ISP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": null,
           "score": 0.55,
@@ -2825,12 +4466,17 @@
             "config": {
               "enabled": true,
               "max_module_methods": 6,
-              "max_public_methods": 10
+              "max_public_methods": 10,
+              "max_interface_methods": 6
             }
           },
           "confidence": 0.75,
           "justification": "Heuristic fallback confirmation based on strong static signals.",
           "suggestion": "Extract collaborators and follow the cited principle.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2847,7 +4493,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": "add_member",
           "score": 0.625,
@@ -2865,9 +4511,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2884,7 +4534,48 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+          "class": "Team",
+          "method": "copy_members",
+          "score": 0.5625,
+          "reason": "Method `copy_members` manipulates external state 5 times vs 0 local accesses.",
+          "location": {
+            "line": 110
+          },
+          "context": "  def copy_members(new_team)\n    members = TeamsParticipant.where(team_id: id)\n    members.each do |member|\n      t_user = TeamsParticipant.create(team_id: new_team.id, user_id: member.user_id)\n      parent = Object.const_get(parent_model).find(parent_id)\n      TeamUserNode.create(parent_id: parent.id, node_object_id: t_user.id)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 19,
+            "lines_deleted": 19,
+            "methods_added": [
+              "self"
+            ],
+            "methods_removed": [
+              "self"
+            ]
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": "randomize_all_by_parent",
           "score": 1.0,
@@ -2902,9 +4593,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": true,
@@ -2921,7 +4616,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": "create_team_from_single_users",
           "score": 0.875,
@@ -2939,9 +4634,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": false,
           "in_modified_method": true,
@@ -2958,7 +4657,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": "assign_single_users_to_teams",
           "score": 0.8125,
@@ -2976,9 +4675,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": false,
           "in_modified_method": true,
@@ -2995,7 +4698,7 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": "import",
           "score": 0.625,
@@ -3013,9 +4716,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": true,
@@ -3032,7 +4739,48 @@
         },
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+          "class": "Team",
+          "method": "handle_duplicate",
+          "score": 0.0,
+          "reason": "Method `handle_duplicate` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 228
+          },
+          "context": "  def self.handle_duplicate(team, name, id, handle_dups, teamtype)\n    return name if team.nil? # no duplicate\n    return nil if handle_dups == 'ignore' # ignore: do not create the new team\n\n    if handle_dups == 'rename' # rename: rename new team\n      if teamtype.is_a?(CourseTeam)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": false,
+          "in_modified_method": true,
+          "diff_context": {
+            "lines_added": 19,
+            "lines_deleted": 19,
+            "methods_added": [
+              "self"
+            ],
+            "methods_removed": [
+              "self"
+            ]
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
           "class": "Team",
           "method": "export",
           "score": 0.8125,
@@ -3050,9 +4798,95 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": true,
+          "diff_context": {
+            "lines_added": 19,
+            "lines_deleted": 19,
+            "methods_added": [
+              "self"
+            ],
+            "methods_removed": [
+              "self"
+            ]
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+          "class": "Team",
+          "method": "create_team_and_node",
+          "score": 0.0,
+          "reason": "Method `create_team_and_node` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 269
+          },
+          "context": "  def self.create_team_and_node(id)\n    parent = parent_model id # current_task will be either a course object or an assignment object.\n    team_name = Team.generate_team_name(parent.name)\n    team = create(name: team_name, parent_id: id)\n    # new teamnode will have current_task.id as parent_id and team_id as node_object_id.\n    TeamNode.create(parent_id: id, node_object_id: team.id)\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": false,
+          "in_modified_method": true,
+          "diff_context": {
+            "lines_added": 19,
+            "lines_deleted": 19,
+            "methods_added": [
+              "self"
+            ],
+            "methods_removed": [
+              "self"
+            ]
+          }
+        },
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team.rb",
+          "class": "Team",
+          "method": "find_team_participants",
+          "score": 0.5625,
+          "reason": "Method `find_team_participants` manipulates external state 5 times vs 0 local accesses.",
+          "location": {
+            "line": 316
+          },
+          "context": "  def self.find_team_participants(assignment_id, user_id)\n    TeamsParticipant.joins('INNER JOIN teams ON teams_participants.team_id = teams.id')\n             .select('teams.id as t_id')\n             .where('teams.parent_id = ? and teams_participants.user_id = ?', assignment_id, user_id)\n  end\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": true,
@@ -3067,7 +4901,8 @@
             ]
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/team_user_node.rb",
@@ -3077,8 +4912,47 @@
         "lines_added": 5,
         "lines_deleted": 5
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_team_user_node.rb",
+          "class": "TeamUserNode",
+          "method": "get",
+          "score": 0.5625,
+          "reason": "Method `get` manipulates external state 5 times vs 0 local accesses.",
+          "location": {
+            "line": 13
+          },
+          "context": "  def self.get(parent_id)\n    nodes = Node.joins('INNER JOIN teams_participants ON nodes.node_object_id = teams_participants.id')\n                .select('nodes.*')\n                .where(\"nodes.type = 'TeamUserNode'\")\n    nodes.where('teams_participants.team_id = ?', parent_id) if parent_id\n  end\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 5,
+            "lines_deleted": 5,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/teams_participant.rb",
@@ -3092,7 +4966,7 @@
       "violations": [
         {
           "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_teams_participant.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/app_models_teams_participant.rb",
           "class": "TeamsParticipant",
           "method": null,
           "score": 0.5714285714285714,
@@ -3111,9 +4985,13 @@
               "min_methods_to_check": 3
             }
           },
-          "confidence": 0.6714285714285714,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -3133,7 +5011,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/teams_user.rb",
@@ -3144,7 +5023,8 @@
         "lines_deleted": 76
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/user.rb",
@@ -3155,7 +5035,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "config/routes.rb",
@@ -3166,7 +5047,8 @@
         "lines_deleted": 116
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/002_initialize_custom.rb",
@@ -3177,7 +5059,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/019_create_teams_users.rb",
@@ -3188,7 +5071,8 @@
         "lines_deleted": 7
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/066_create_team_user_nodes.rb",
@@ -3198,8 +5082,47 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_066_create_team_user_nodes.rb",
+          "class": "CreateTeamUserNodes",
+          "method": "up",
+          "score": 0.0,
+          "reason": "Method `up` manipulates external state 4 times vs 0 local accesses.",
+          "location": {
+            "line": 2
+          },
+          "context": "  def self.up\n    begin\n      remove_column :teams_participants, :assignment_id\n    rescue StandardError\n    end\n\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.6,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20121018001330_change_teams_users_to_teams_participants.rb",
@@ -3210,7 +5133,8 @@
         "lines_deleted": 8
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20131103014327_create_participant_score_views.rb",
@@ -3224,7 +5148,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20131103014327_create_participant_score_views.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_20131103014327_create_participant_score_views.rb",
           "class": "CreateParticipantScoreViews",
           "method": "up",
           "score": 1.0,
@@ -3242,9 +5166,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.95,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -3255,7 +5183,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20141111010259_add_index_to_response_maps.rb",
@@ -3266,7 +5195,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20141204022200_add_team_index_to_teams_users.rb",
@@ -3277,7 +5207,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20150527105416_convert_all_individual_assignments_to_one_member_team_assignments.rb",
@@ -3288,7 +5219,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20211110161054_add_duty_id_to_teams_users.rb",
@@ -3299,7 +5231,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20220405141744_add_pair_programming_status_to_teams_users.rb",
@@ -3310,7 +5243,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20230415194444_add_participant_id_and_populate.rb",
@@ -3324,7 +5258,7 @@
       "violations": [
         {
           "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20230415194444_add_participant_id_and_populate.rb",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_20230415194444_add_participant_id_and_populate.rb",
           "class": "AddParticipantIdAndPopulate",
           "method": "up",
           "score": 0.8125,
@@ -3342,9 +5276,13 @@
               "tolerance": 1
             }
           },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "confidence": 0.8,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -3355,7 +5293,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240319000001_rename_teams_users_to_teams_participants.rb",
@@ -3366,7 +5305,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240320000002_add_participant_id_to_teams_participants.rb",
@@ -3376,8 +5316,50 @@
         "lines_added": 28,
         "lines_deleted": 0
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "INFORMATION_EXPERT",
+          "file": "D:/ck/projects/llm-design-review-expertiza/temp_downloads/db_migrate_20240320000002_add_participant_id_to_teams_participants.rb",
+          "class": "AddParticipantIdToTeamsParticipants",
+          "method": "up",
+          "score": 0.5625,
+          "reason": "Method `up` manipulates external state 5 times vs 0 local accesses.",
+          "location": {
+            "line": 5
+          },
+          "context": "    def up\n      unless column_exists?(:teams_participants, :participant_id)\n        add_column :teams_participants, :participant_id, :integer\n        add_index  :teams_participants, :participant_id, algorithm: :concurrently\n  \n        # back‐fill: for each row, find the Participant whose user_id = old user_id\n",
+          "metadata": {
+            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
+            "config": {
+              "enabled": true,
+              "min_external_calls": 4,
+              "external_to_local_ratio": 2.0,
+              "tolerance": 1
+            }
+          },
+          "confidence": 0.75,
+          "justification": "Heuristic validation based on static analysis signals.",
+          "suggestion": "Review the design principle and refactor accordingly.",
+          "severity": "medium",
+          "ai_metadata": {
+            "model": "heuristic"
+          },
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": true,
+          "diff_context": {
+            "lines_added": 28,
+            "lines_deleted": 0,
+            "methods_added": [
+              "up",
+              "down"
+            ],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240320000003_remove_user_id_from_teams_participants.rb",
@@ -3388,7 +5370,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240320000004_add_fks_to_teams_participants.rb",
@@ -3399,7 +5382,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate_save/020_teams_users.rb",
@@ -3410,7 +5394,8 @@
         "lines_deleted": 5
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/schema.rb",
@@ -3421,7 +5406,8 @@
         "lines_deleted": 11
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/advertise_for_partner_controller_spec.rb",
@@ -3432,7 +5418,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/invitations_controller_spec.rb",
@@ -3443,7 +5430,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/lottery_controller_spec.rb",
@@ -3454,7 +5442,8 @@
         "lines_deleted": 12
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/pair_programming_controller_spec.rb",
@@ -3465,7 +5454,8 @@
         "lines_deleted": 6
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/popup_controller_spec.rb",
@@ -3476,7 +5466,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/review_mapping_controller_spec.rb",
@@ -3487,7 +5478,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/sign_up_sheet_controller_spec.rb",
@@ -3498,7 +5490,8 @@
         "lines_deleted": 5
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/student_teams_controller_spec.rb",
@@ -3509,7 +5502,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/teams_participants_controller_spec.rb",
@@ -3520,7 +5514,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/teams_users_controller_spec.rb",
@@ -3531,7 +5526,8 @@
         "lines_deleted": 340
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/factories/factories.rb",
@@ -3542,7 +5538,8 @@
         "lines_deleted": 510
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/airbrake_exception_errors_feature_tests_spec.rb",
@@ -3553,7 +5550,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/assignment_team_member_spec.rb",
@@ -3564,7 +5562,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/bookmark_review_spec.rb",
@@ -3575,7 +5574,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/instructor_do_review_spec.rb",
@@ -3586,7 +5586,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/list_teams_spec.rb",
@@ -3597,7 +5598,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/peer_review_spec.rb",
@@ -3608,7 +5610,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/quiz_spec.rb",
@@ -3619,7 +5622,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/review_mapping_spec.rb",
@@ -3630,7 +5634,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/teams_as_reviewers_spec.rb",
@@ -3641,7 +5646,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/view_team_spec.rb",
@@ -3652,7 +5658,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/helpers/review_mapping_helper_spec.rb",
@@ -3663,7 +5670,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/assignment_participant_spec.rb",
@@ -3674,7 +5682,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/assignment_spec.rb",
@@ -3685,7 +5694,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/assignment_team_spec.rb",
@@ -3696,7 +5706,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/cake_spec.rb",
@@ -3707,7 +5718,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/course_team_spec.rb",
@@ -3718,7 +5730,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/duty_spec.rb",
@@ -3729,7 +5742,8 @@
         "lines_deleted": 6
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/invitation_spec.rb",
@@ -3740,7 +5754,8 @@
         "lines_deleted": 19
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/mentor_management_spec.rb",
@@ -3751,7 +5766,8 @@
         "lines_deleted": 6
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/participant_spec.rb",
@@ -3762,7 +5778,8 @@
         "lines_deleted": 6
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/review_response_map_spec.rb",
@@ -3773,7 +5790,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/student_task_spec.rb",
@@ -3784,7 +5802,8 @@
         "lines_deleted": 5
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/tag_prompt_deployment_spec.rb",
@@ -3795,7 +5814,8 @@
         "lines_deleted": 9
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/team_spec.rb",
@@ -3806,7 +5826,8 @@
         "lines_deleted": 8
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/teams_participant_spec.rb",
@@ -3817,7 +5838,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/support/teams_shared.rb",
@@ -3828,14 +5850,17 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     }
   ],
   "metadata": {
-    "analyzed_at": "2026-02-04T19:15:44-05:00",
+    "analyzed_at": "2026-02-16T11:32:35-05:00",
     "analyzer_version": "1.0.0",
     "config": {
       "min_confidence": 0.6
-    }
-  }
+    },
+    "llm_enabled": false
+  },
+  "llm_analysis": null
 }
