@@ -87,13 +87,20 @@ class RubyCodeParser
         config: { verbose: @config[:verbose] }
       )
 
-      # Build validation strategies
-      strategies = build_validation_strategies
+      # Build AI service (if LLM is enabled)
+      ai_service = build_ai_service
+
+      # Build validation strategies with AI service
+      strategies = build_validation_strategies(ai_service)
 
       @analyzer = Analyzer.new(
         validation_strategies: strategies,
-        llm_client: nil,  # No LLM by default
-        config: { min_confidence: @config[:min_confidence] }
+        llm_client: ai_service&.client,  # Pass LLM client for backward compatibility
+        config: {
+          min_confidence: @config[:min_confidence],
+          use_llm: llm_enabled?,
+          verbose: @config[:verbose]
+        }
       )
     end
 
@@ -165,12 +172,65 @@ class RubyCodeParser
       detectors
     end
 
-    def build_validation_strategies
-      # Use HeuristicValidationStrategy as default for all detectors
+    def build_validation_strategies(ai_service = nil)
+      # Use AI-based strategies if AI service is available and enabled, otherwise use heuristic
+      if ai_service&.enabled
+        log "  [AIExplanationService] Using AI-based validation strategies" if @config[:verbose]
+        build_ai_validation_strategies(ai_service)
+      else
+        log "  Using heuristic validation strategies (LLM disabled)" if @config[:verbose]
+        build_heuristic_validation_strategies
+      end
+    end
+
+    def build_ai_service
+      return nil unless llm_enabled?
+
+      llm_config = @config[:llm] || {}
+      Services::AIExplanationService.new(config: llm_config)
+    rescue LoadError => e
+      log "[AIExplanationService] [WARN] AI service not available: #{e.message}" if @config[:verbose]
+      nil
+    end
+
+    def llm_enabled?
+      return @config[:llm_enabled] unless @config[:llm_enabled].nil?
+
+      @config.dig(:llm, :enabled) || false
+    end
+
+    def build_ai_validation_strategies(ai_service)
+      {
+        # SOLID Principles - use AI-based validation strategies
+        srp: Strategies::Validation::SRPValidationStrategy.new(ai_service: ai_service),
+        SRP: Strategies::Validation::SRPValidationStrategy.new(ai_service: ai_service),
+        ocp: Strategies::Validation::OCPValidationStrategy.new(ai_service: ai_service),
+        OCP: Strategies::Validation::OCPValidationStrategy.new(ai_service: ai_service),
+        lsp: Strategies::Validation::LSPValidationStrategy.new(ai_service: ai_service),
+        LSP: Strategies::Validation::LSPValidationStrategy.new(ai_service: ai_service),
+        isp: Strategies::Validation::ISPValidationStrategy.new(ai_service: ai_service),
+        ISP: Strategies::Validation::ISPValidationStrategy.new(ai_service: ai_service),
+        dip: Strategies::Validation::DIPValidationStrategy.new(ai_service: ai_service),
+        DIP: Strategies::Validation::DIPValidationStrategy.new(ai_service: ai_service),
+        # Other Principles
+        law_of_demeter: Strategies::Validation::LawOfDemeterValidationStrategy.new(ai_service: ai_service),
+        LAW_OF_DEMETER: Strategies::Validation::LawOfDemeterValidationStrategy.new(ai_service: ai_service),
+        dry: Strategies::Validation::DRYValidationStrategy.new(ai_service: ai_service),
+        DRY: Strategies::Validation::DRYValidationStrategy.new(ai_service: ai_service),
+        information_expert: Strategies::Validation::InformationExpertValidationStrategy.new(ai_service: ai_service),
+        INFORMATION_EXPERT: Strategies::Validation::InformationExpertValidationStrategy.new(ai_service: ai_service),
+        encapsulation: Strategies::Validation::EncapsulationValidationStrategy.new(ai_service: ai_service),
+        ENCAPSULATION: Strategies::Validation::EncapsulationValidationStrategy.new(ai_service: ai_service),
+        overuse_class_methods: Strategies::Validation::OveruseClassMethodsValidationStrategy.new(ai_service: ai_service),
+        OVERUSE_CLASS_METHODS: Strategies::Validation::OveruseClassMethodsValidationStrategy.new(ai_service: ai_service)
+      }
+    end
+
+    def build_heuristic_validation_strategies
       default = Strategies::Validation::HeuristicValidationStrategy.new
 
       {
-        # SOLID Principles
+        # SOLID Principles - use heuristic strategies
         srp: Strategies::Validation::SRPValidationStrategy.new,
         SRP: Strategies::Validation::SRPValidationStrategy.new,
         ocp: default,

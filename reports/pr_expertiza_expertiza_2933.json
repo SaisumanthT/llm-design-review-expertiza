@@ -11,397 +11,52 @@
   "summary": {
     "pr_title": "E2500 refactor student teams functionality",
     "files_analyzed": 97,
-    "files_with_violations": 21,
-    "total_violations": 38,
-    "violations_in_changed_code": 38,
+    "files_with_violations": 18,
+    "total_violations": 32,
+    "violations_in_changed_code": 32,
     "violations_by_type": {
-      "INFORMATION_EXPERT": 32,
-      "SRP": 4,
-      "OVERUSE_CLASS_METHODS": 1,
-      "ISP": 1
+      "Single Responsibility Principle": 27,
+      "Tight Coupling": 1,
+      "Poor abstraction opportunities": 1,
+      "Code duplication (DRY violations)": 2,
+      "Method Length": 1
     },
-    "high_severity_count": 19,
+    "high_severity_count": 31,
     "report_mode": "changed_code_only"
   },
   "files_analyzed": 97,
-  "total_violations": 38,
+  "total_violations": 32,
   "violations": [
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_lottery_controller.rb",
-      "class": "LotteryController",
-      "method": "create_new_teams_for_bidding_response",
-      "score": 0.75,
-      "reason": "Method `create_new_teams_for_bidding_response` manipulates external state 8 times vs 0 local accesses.",
+      "type": "Single Responsibility Principle",
       "location": {
-        "line": 85
-      },
-      "context": "  def create_new_teams_for_bidding_response(teams, assignment, users_bidding_info)\n    teams.each do |user_ids|\n      if assignment.auto_assign_mentor\n        new_team = MentoredTeam.create_team_with_users(assignment.id, user_ids)\n      else\n        new_team = AssignmentTeam.create_team_with_users(assignment.id, user_ids)\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 3,
-        "lines_deleted": 3,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
-      "class": "ParticipantsController",
-      "method": "get_user_info",
-      "score": 0.625,
-      "reason": "Method `get_user_info` manipulates external state 6 times vs 0 local accesses.",
-      "location": {
-        "line": 205
-      },
-      "context": "  def get_user_info(team_participant, assignment)\n    user = {}\n    user[:name] = team_participant.name\n    user[:fullname] = team_participant.fullname\n    # set by default\n    permission_granted = false\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 5,
-        "lines_deleted": 5,
-        "methods_added": [
-          "get_user_info"
-        ],
-        "methods_removed": [
-          "get_user_info"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
-      "class": "ParticipantsController",
-      "method": "get_signup_topics_for_assignment",
-      "score": 0.625,
-      "reason": "Method `get_signup_topics_for_assignment` manipulates external state 6 times vs 0 local accesses.",
-      "location": {
-        "line": 221
-      },
-      "context": "  def get_signup_topics_for_assignment(assignment_id, team_info, team_id)\n    signup_topics = SignUpTopic.where('assignment_id = ?', assignment_id)\n    if signup_topics.any?\n      has_topics = true\n      signup_topics.each do |signup_topic|\n        signup_topic.signed_up_teams.each do |signed_up_team|\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 5,
-        "lines_deleted": 5,
-        "methods_added": [
-          "get_user_info"
-        ],
-        "methods_removed": [
-          "get_user_info"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
-      "class": "ReviewMappingController",
-      "method": "add_reviewer",
-      "score": 1.0,
-      "reason": "Method `add_reviewer` manipulates external state 12 times vs 0 local accesses.",
-      "location": {
-        "line": 54
-      },
-      "context": "  def add_reviewer\n    assignment = Assignment.find(params[:id])\n    topic_id = params[:topic_id]\n    user_id = User.where(name: params[:user][:name]).first.id\n    # If instructor want to assign one student to review his/her own artifact,\n    # it should be counted as \"self-review\" and we need to make /app/views/submitted_content/_selfreview.html.erb work.\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 10,
-        "lines_deleted": 10,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
-      "class": "ReviewMappingController",
-      "method": "automatic_review_mapping",
-      "score": 1.0,
-      "reason": "Method `automatic_review_mapping` manipulates external state 19 times vs 0 local accesses.",
-      "location": {
-        "line": 344
-      },
-      "context": "  def automatic_review_mapping\n    assignment_id = params[:id].to_i\n    assignment = Assignment.find(params[:id])\n    participants = AssignmentParticipant.where(parent_id: params[:id].to_i).to_a.select(&:can_review).shuffle!\n    teams = AssignmentTeam.where(parent_id: params[:id].to_i).to_a.shuffle!\n    max_team_size = Integer(params[:max_team_size]) # Assignment.find(assignment_id).max_team_size\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 10,
-        "lines_deleted": 10,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
-      "class": "ReviewMappingController",
-      "method": "peer_review_strategy",
-      "score": 1.0,
-      "reason": "Method `peer_review_strategy` manipulates external state 40 times vs 0 local accesses.",
-      "location": {
-        "line": 515
-      },
-      "context": "  def peer_review_strategy(assignment_id, review_strategy, participants_hash)\n    teams = review_strategy.teams\n    participants = review_strategy.participants\n    num_participants = participants.size\n\n    teams.each_with_index do |team, iterator|\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 10,
-        "lines_deleted": 10,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
-      "class": "SignUpSheetController",
-      "method": "delete_signup_as_instructor",
-      "score": 1.0,
-      "reason": "Method `delete_signup_as_instructor` manipulates external state 16 times vs 0 local accesses.",
-      "location": {
-        "line": 290
-      },
-      "context": "  def delete_signup_as_instructor\n    # find participant using assignment using team and topic ids\n    team = Team.find(params[:id])\n    assignment = Assignment.find(team.parent_id)\n    user = TeamsParticipant.find_by(team_id: team.id).user\n    participant = AssignmentParticipant.find_by(user_id: user.id, parent_id: assignment.id)\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 6,
-        "lines_deleted": 6,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
-      "class": "SignUpSheetController",
-      "method": "switch_original_topic_to_approved_suggested_topic",
-      "score": 0.6875,
-      "reason": "Method `switch_original_topic_to_approved_suggested_topic` manipulates external state 7 times vs 0 local accesses.",
-      "location": {
-        "line": 424
-      },
-      "context": "  def switch_original_topic_to_approved_suggested_topic\n    assignment = AssignmentParticipant.find(params[:id]).assignment\n    team_id = TeamsParticipant.team_id(assignment.id, session[:user].id)\n\n    # Tmp variable to store topic id before change\n    original_topic_id = SignedUpTeam.topic_id(assignment.id.to_i, session[:user].id)\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 6,
-        "lines_deleted": 6,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_student_teams_controller.rb",
-      "class": "StudentTeamsController",
-      "method": "remove_participant",
-      "score": 0.75,
-      "reason": "Method `remove_participant` manipulates external state 8 times vs 0 local accesses.",
-      "location": {
-        "line": 122
-      },
-      "context": "  def remove_participant\n    # remove the record from teams_participants table\n    team_participant = TeamsParticipant.where(team_id: params[:team_id], user_id: student.user_id)\n    remove_team_participant(team_participant)\n    # if your old team does not have any members, delete the entry for the team\n    if TeamsParticipant.where(team_id: params[:team_id]).empty?\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 8,
-        "lines_deleted": 8,
-        "methods_added": [
-          "remove_team_participant"
-        ],
-        "methods_removed": [
-          "remove_team_user"
-        ]
-      }
-    },
-    {
-      "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
-      "class": "TeamsParticipantsController",
-      "method": null,
-      "score": 0.5714285714285714,
-      "reason": "Class has 8 methods (limit: 7). Consider splitting responsibilities.",
-      "location": {
+        "file": "unknown",
         "line": 1
       },
-      "context": "class TeamsParticipantsController\n  # 8 methods defined\n  # Methods: index, new, create, destroy, delete_selected, ...\nend",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::SRPDetector",
-        "config": {
-          "enabled": true,
-          "max_methods": 7,
-          "max_instantiations": 5,
-          "max_instance_vars": 6,
-          "min_methods_to_check": 3
-        }
-      },
-      "confidence": 0.6714285714285714,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+      "reason": "The send_invitations method is responsible for multiple actions: updating the status of multiple users, updating the team status, and managing flash messages and redirection. This violates the Single Responsibility Principle as it combines different responsibilities.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
       "diff_context": {
-        "lines_added": 71,
-        "lines_deleted": 0,
-        "methods_added": [
-          "index",
-          "new",
-          "create",
-          "destroy",
-          "delete_selected",
-          "set_team",
-          "set_member",
-          "join_params"
-        ],
+        "lines_added": 4,
+        "lines_deleted": 4,
+        "methods_added": [],
         "methods_removed": []
       }
     },
     {
-      "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
-      "class": "TeamsParticipantsController",
-      "method": null,
-      "score": 0.6666666666666666,
-      "reason": "Class has 8 instance variables (limit: 6). Too much state suggests multiple responsibilities.",
+      "type": "Single Responsibility Principle",
       "location": {
+        "file": "unknown",
         "line": 1
       },
-      "context": "# Instance variables: @assignmen, @team, @teams_participant, @assignment, @teams_participants, @member",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::SRPDetector",
-        "config": {
-          "enabled": true,
-          "max_methods": 7,
-          "max_instantiations": 5,
-          "max_instance_vars": 6,
-          "min_methods_to_check": 3
-        }
-      },
-      "confidence": 0.7666666666666666,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Review the class responsibilities and consider splitting into focused classes.",
+      "reason": "The create method handles multiple responsibilities: finding a user, checking participant registration, creating a TeamsParticipant, and handling flash messages. This could be refactored into separate methods to improve clarity and maintainability.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -422,239 +77,39 @@
       }
     },
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
-      "class": "TeamsParticipantsController",
-      "method": "create",
-      "score": 1.0,
-      "reason": "Method `create` manipulates external state 12 times vs 4 local accesses.",
+      "type": "Single Responsibility Principle",
       "location": {
-        "line": 17
+        "file": "unknown",
+        "line": 1
       },
-      "context": "  def create\n    user = User.find_by(name: join_params[:user_name])\n    unless user\n      flash.now[:error] = \"No user found with name #{join_params[:user_name].inspect}\"\n      return render :new, status: :unprocessable_entity\n    end\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "reason": "The method 'create_team_participants' is responsible for both validating the user and adding the user to the team, which violates the Single Responsibility Principle.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
-      "in_modified_method": true,
+      "in_modified_method": false,
       "diff_context": {
-        "lines_added": 71,
-        "lines_deleted": 0,
+        "lines_added": 2,
+        "lines_deleted": 2,
         "methods_added": [
-          "index",
-          "new",
-          "create",
-          "destroy",
-          "delete_selected",
-          "set_team",
-          "set_member",
-          "join_params"
-        ],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_assignment_helper.rb",
-      "class": "AssignmentHelper",
-      "method": "get_data_for_list_submissions",
-      "score": 0.8125,
-      "reason": "Method `get_data_for_list_submissions` manipulates external state 9 times vs 1 local accesses.",
-      "location": {
-        "line": 78
-      },
-      "context": "  def get_data_for_list_submissions(team)\n    teams_participants = TeamsParticipant.where(team_id: team.id)\n    topic = SignedUpTeam.where(team_id: team.id).first.try :topic\n    topic_identifier = topic.try :topic_identifier\n    topic_name = topic.try :topic_name\n    users_for_curr_team = []\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 3,
-        "lines_deleted": 3,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
-      "class": "SignUpSheetHelper",
-      "method": "get_intelligent_topic_row",
-      "score": 0.9375,
-      "reason": "Method `get_intelligent_topic_row` manipulates external state 11 times vs 0 local accesses.",
-      "location": {
-        "line": 33
-      },
-      "context": "  def get_intelligent_topic_row(topic, selected_topics, max_team_size = 3)\n    row_html = ''\n    if selected_topics.present?\n      selected_topics.each do |selected_topic|\n        row_html = if (selected_topic.topic_id == topic.id) && !selected_topic.is_waitlisted\n                     '<tr bgcolor=\"yellow\">'\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.9375,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 7,
-        "lines_deleted": 7,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
-      "class": "SignUpSheetHelper",
-      "method": "render_participant_info",
-      "score": 1.0,
-      "reason": "Method `render_participant_info` manipulates external state 15 times vs 0 local accesses.",
-      "location": {
-        "line": 59
-      },
-      "context": "  def render_participant_info(topic, assignment, participants)\n    html = ''\n    if participants.present?\n      chooser_present = false\n      participants.each do |participant|\n        next unless topic.id == participant.topic_id\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 7,
-        "lines_deleted": 7,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_participant.rb",
-      "class": "AssignmentParticipant",
-      "method": "review_file_path",
-      "score": 1.0,
-      "reason": "Method `review_file_path` manipulates external state 12 times vs 0 local accesses.",
-      "location": {
-        "line": 171
-      },
-      "context": "  def review_file_path(response_map_id = nil, participant = nil)\n    if response_map_id.nil?\n      return if participant.nil?\n\n      no_team_path = assignment.path + '/' + participant.name.parameterize(separator: '_') + '_review'\n      return no_team_path if participant.team.nil?\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 5,
-        "lines_deleted": 5,
-        "methods_added": [
-          "team_participant"
+          "create_team_participants"
         ],
         "methods_removed": [
-          "team_user"
+          "create_team_users"
         ]
       }
     },
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_team.rb",
-      "class": "AssignmentTeam",
-      "method": "team",
-      "score": 0.6875,
-      "reason": "Method `team` manipulates external state 7 times vs 0 local accesses.",
+      "type": "Single Responsibility Principle",
       "location": {
-        "line": 212
+        "file": "unknown",
+        "line": 1
       },
-      "context": "  def self.team(participant)\n    return nil if participant.nil?\n\n    team = nil\n    teams_participants = TeamsParticipant.where(user_id: participant.user_id)\n    return nil unless teams_participants\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 6,
-        "lines_deleted": 6,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_cake.rb",
-      "class": "Cake",
-      "method": "get_answers_for_teammatereview",
-      "score": 0.6875,
-      "reason": "Method `get_answers_for_teammatereview` manipulates external state 7 times vs 0 local accesses.",
-      "location": {
-        "line": 107
-      },
-      "context": "  def get_answers_for_teammatereview(team_id, question_id, participant_id, assignment_id, reviewee_id)\n    # get the reviewer's team members for the currently answered question\n    team_members = Participant.joins(user: :teams_participants).where('teams_participants.team_id in (?) and participants.parent_id in (?)', team_id, assignment_id).ids\n    # get the reviewer's ratings for his team members\n    Answer.joins([{ response: :response_map }, :question]).where(\"response_maps.reviewee_id in (?) and response_maps.reviewed_object_id = (?)\n      and answer is not null and response_maps.reviewer_id in (?) and answers.question_id in (?) and response_maps.reviewee_id not in (?)\", team_members, assignment_id, participant_id, question_id, reviewee_id).to_a\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "reason": "The add_member method is responsible for adding a member, logging the action, and assigning a mentor, which are distinct responsibilities.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -666,127 +121,15 @@
       }
     },
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentor_management.rb",
-      "class": "MentorManagement",
-      "method": "assign_mentor",
-      "score": 0.6875,
-      "reason": "Method `assign_mentor` manipulates external state 7 times vs 0 local accesses.",
+      "type": "Single Responsibility Principle",
       "location": {
-        "line": 43
+        "file": "unknown",
+        "line": 1
       },
-      "context": "  def self.assign_mentor(assignment_id, team_id)\n    assignment = Assignment.find(assignment_id)\n    team = Team.find(team_id)\n\n    # RuboCop 'use guard clause instead of nested conditionals'\n    # return if assignments can't accept mentors\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.6875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 2,
-        "lines_deleted": 2,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentored_team.rb",
-      "class": "MentoredTeam",
-      "method": "add_member",
-      "score": 0.625,
-      "reason": "Method `add_member` manipulates external state 6 times vs 0 local accesses.",
-      "location": {
-        "line": 4
-      },
-      "context": "    def add_member(user, _assignment_id = nil)\n        raise \"The user #{user.name} is already a member of the team #{name}\" if user?(user)\n    \n        can_add_member = false\n        unless full?\n          can_add_member = true\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 2,
-        "lines_deleted": 2,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_participant.rb",
-      "class": "Participant",
-      "method": "force_delete",
-      "score": 0.625,
-      "reason": "Method `force_delete` manipulates external state 6 times vs 0 local accesses.",
-      "location": {
-        "line": 58
-      },
-      "context": "  def force_delete(maps)\n    maps && maps.each(&:destroy)\n    if team && (team.teams_participants.length == 1)\n      team.delete\n    elsif team\n      team.teams_participants.each { |teams_participant| teams_participant.destroy if teams_participant.user_id == id }\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 3,
-        "lines_deleted": 3,
-        "methods_added": [],
-        "methods_removed": []
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_sign_up_topic.rb",
-      "class": "SignUpTopic",
-      "method": "import",
-      "score": 0.625,
-      "reason": "Method `import` manipulates external state 6 times vs 0 local accesses.",
-      "location": {
-        "line": 20
-      },
-      "context": "  def self.import(row_hash, session, _id = nil)\n    if row_hash.length < 3\n      raise ArgumentError, 'The CSV File expects the format: Topic identifier, Topic name, Max choosers, Topic Category (optional), Topic Description (Optional), Topic Link (optional).'\n    end\n\n    topic = SignUpTopic.where(topic_name: row_hash[:topic_name], assignment_id: session[:assignment_id]).first\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "reason": "The method `signup_team` is responsible for both finding or creating a team and signing up a team for a topic, which violates the Single Responsibility Principle.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -798,210 +141,35 @@
       }
     },
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-      "class": "SignedUpTeam",
-      "method": "find_team_participants",
-      "score": 1.0,
-      "reason": "Method `find_team_participants` manipulates external state 29 times vs 5 local accesses.",
+      "type": "Single Responsibility Principle",
       "location": {
-        "line": 9
-      },
-      "context": "  def self.find_team_participants(assignment_id, ip_address = nil)\n    @participants = SignedUpTeam.joins('INNER JOIN sign_up_topics ON signed_up_teams.topic_id = sign_up_topics.id')\n                                .select('signed_up_teams.id as id, sign_up_topics.id as topic_id, sign_up_topics.topic_name as name,\n                                  sign_up_topics.topic_name as team_name_placeholder, sign_up_topics.topic_name as user_name_placeholder,\n                                  signed_up_teams.is_waitlisted as is_waitlisted, signed_up_teams.team_id as team_id')\n                                .where('sign_up_topics.assignment_id = ?', assignment_id)\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 6,
-        "lines_deleted": 6,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-      "class": "SignedUpTeam",
-      "method": "find_user_signup_topics",
-      "score": 0.75,
-      "reason": "Method `find_user_signup_topics` manipulates external state 8 times vs 0 local accesses.",
-      "location": {
-        "line": 47
-      },
-      "context": "  def self.find_user_signup_topics(assignment_id, team_id)\n    SignedUpTeam.joins('INNER JOIN sign_up_topics ON signed_up_teams.topic_id = sign_up_topics.id')\n                .select('sign_up_topics.id as topic_id, sign_up_topics.topic_name as topic_name, signed_up_teams.is_waitlisted as is_waitlisted,\n                  signed_up_teams.preference_priority_number as preference_priority_number')\n                .where('sign_up_topics.assignment_id = ? and signed_up_teams.team_id = ?', assignment_id, team_id)\n  end\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 6,
-        "lines_deleted": 6,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-      "class": "SignedUpTeam",
-      "method": "release_topics_selected_by_team_for_assignment",
-      "score": 0.75,
-      "reason": "Method `release_topics_selected_by_team_for_assignment` manipulates external state 8 times vs 0 local accesses.",
-      "location": {
-        "line": 55
-      },
-      "context": "  def self.release_topics_selected_by_team_for_assignment(team_id, assignment_id)\n    old_teams_signups = SignedUpTeam.where(team_id: team_id)\n\n    # If the team has signed up for the topic and they are on the waitlist then remove that team from the waitlist.\n    unless old_teams_signups.nil?\n      old_teams_signups.each do |old_teams_signup|\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.75,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": false,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 6,
-        "lines_deleted": 6,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "OVERUSE_CLASS_METHODS",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-      "class": "SignedUpTeam",
-      "method": null,
-      "score": 1.0,
-      "reason": "Class has 8 class methods but only 0 instance method(s). Consider using instance methods for better OO design.",
-      "location": {
+        "file": "unknown",
         "line": 1
       },
-      "context": "class SignedUpTeam\n  # Class methods (8):\n  #   def self.find_team_participants\n  #   def self.find_team_participants\n  #   def self.find_user_signup_topics\n  #   def self.release_topics_selected_by_team_for_assignment\n  #   def self.topic_id\n  #   ... 3 more\n  # Instance methods (0):\nend",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::OveruseClassMethodsDetector",
-        "config": {
-          "enabled": true,
-          "min_class_methods": 4,
-          "max_instance_methods": 1,
-          "class_to_instance_ratio": 3.0
-        }
-      },
-      "confidence": 1.0,
-      "justification": "High ratio of class methods to instance methods suggests procedural design.",
-      "suggestion": "Consider refactoring to use instance methods with proper object initialization.",
-      "in_changed_code": true,
-      "near_changed_line": false,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 6,
-        "lines_deleted": 6,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_tag_prompt_deployment.rb",
-      "class": "TagPromptDeployment",
-      "method": "get_number_of_taggable_answers",
-      "score": 0.875,
-      "reason": "Method `get_number_of_taggable_answers` manipulates external state 10 times vs 0 local accesses.",
-      "location": {
-        "line": 13
-      },
-      "context": "  def get_number_of_taggable_answers(user_id)\n    team = Team.joins(:teams_participants).where(team_participants: { parent_id: assignment_id }, user_id: user_id)\n    responses = Response.joins(:response_maps).where(response_maps: { reviewed_object_id: assignment.id, reviewee_id: team.id })\n    questions = Question.where(questionnaire_id: questionnaire.id, type: question_type)\n\n    unless responses.empty? || questions.empty?\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "reason": "The `SignUpSheet` class appears to handle multiple responsibilities: managing sign-up processes and team management, which could be separated into distinct classes.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
       "diff_context": {
-        "lines_added": 3,
-        "lines_deleted": 3,
+        "lines_added": 1,
+        "lines_deleted": 1,
         "methods_added": [],
         "methods_removed": []
       }
     },
     {
-      "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": null,
-      "score": 1.0,
-      "reason": "Class has 27 methods (limit: 7). Consider splitting responsibilities.",
+      "type": "Single Responsibility Principle",
       "location": {
+        "file": "unknown",
         "line": 1
       },
-      "context": "class Team\n  # 27 methods defined\n  # Methods: participants, responses, delete, node_type, author_names, ...\nend",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::SRPDetector",
-        "config": {
-          "enabled": true,
-          "max_methods": 7,
-          "max_instantiations": 5,
-          "max_instance_vars": 6,
-          "min_methods_to_check": 3
-        }
-      },
-      "confidence": 0.95,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+      "reason": "The delete method is responsible for deleting the team and its associated participants and node, which combines multiple responsibilities into one method.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1017,27 +185,63 @@
       }
     },
     {
-      "type": "ISP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": null,
-      "score": 0.55,
-      "reason": "Class `Team` exposes 11 public methods (limit: 10). Consider splitting the interface.",
+      "type": "Single Responsibility Principle",
       "location": {
+        "file": "unknown",
         "line": 1
       },
-      "context": "# Public methods: participants, responses, delete, node_type, author_names, user?...",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::ISPDetector",
-        "config": {
-          "enabled": true,
-          "max_module_methods": 6,
-          "max_public_methods": 10
-        }
+      "reason": "The add_member method handles multiple responsibilities: checking if the user is already a member, adding the user to the team, creating associated nodes, and logging the action.",
+      "confidence": 0.85,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 19,
+        "lines_deleted": 19,
+        "methods_added": [
+          "self"
+        ],
+        "methods_removed": [
+          "self"
+        ]
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
       },
+      "reason": "The copy_members method is responsible for copying members from one team to another, which could be considered a separate concern from the Team class's primary responsibilities.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 19,
+        "lines_deleted": 19,
+        "methods_added": [
+          "self"
+        ],
+        "methods_removed": [
+          "self"
+        ]
+      }
+    },
+    {
+      "type": "Tight Coupling",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The add_member method directly interacts with TeamsParticipant and TeamUserNode, creating tight coupling between these classes and the Team class.",
       "confidence": 0.75,
-      "justification": "Heuristic fallback confirmation based on strong static signals.",
-      "suggestion": "Extract collaborators and follow the cited principle.",
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1053,251 +257,15 @@
       }
     },
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": "add_member",
-      "score": 0.625,
-      "reason": "Method `add_member` manipulates external state 6 times vs 0 local accesses.",
+      "type": "Single Responsibility Principle",
       "location": {
-        "line": 80
-      },
-      "context": "  def add_member(user, _assignment_id = nil)\n    raise \"The user #{user.name} is already a member of the team #{name}\" if user?(user)\n\n    can_add_member = false\n    unless full?\n      can_add_member = true\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": false,
-      "diff_context": {
-        "lines_added": 19,
-        "lines_deleted": 19,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": "randomize_all_by_parent",
-      "score": 1.0,
-      "reason": "Method `randomize_all_by_parent` manipulates external state 18 times vs 0 local accesses.",
-      "location": {
-        "line": 128
-      },
-      "context": "  def self.randomize_all_by_parent(parent, team_type, min_team_size)\n    participants = Participant.where(parent_id: parent.id, type: parent.class.to_s + 'Participant', can_mentor: [false, nil])\n    participants = participants.sort { rand(-1..1) }\n    users = participants.map { |p| User.find(p.user_id) }.to_a\n    # find teams still need team members and users who are not in any team\n    teams = Team.where(parent_id: parent.id, type: parent.class.to_s + 'Team').to_a\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 19,
-        "lines_deleted": 19,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": "create_team_from_single_users",
-      "score": 0.875,
-      "reason": "Method `create_team_from_single_users` manipulates external state 10 times vs 0 local accesses.",
-      "location": {
-        "line": 150
-      },
-      "context": "  def self.create_team_from_single_users(min_team_size, parent, team_type, users)\n    num_of_teams = users.length.fdiv(min_team_size).ceil\n    next_team_member_index = 0\n    (1..num_of_teams).to_a.each do |i|\n      team = Object.const_get(team_type + 'Team').create(name: 'Team_' + i.to_s, parent_id: parent.id)\n      TeamNode.create(parent_id: parent.id, node_object_id: team.id)\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.875,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": false,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 19,
-        "lines_deleted": 19,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": "assign_single_users_to_teams",
-      "score": 0.8125,
-      "reason": "Method `assign_single_users_to_teams` manipulates external state 9 times vs 0 local accesses.",
-      "location": {
-        "line": 167
-      },
-      "context": "  def self.assign_single_users_to_teams(min_team_size, parent, teams, users)\n    teams.each do |team|\n      curr_team_size = Team.size(team.id)\n      member_num_difference = min_team_size - curr_team_size\n      while member_num_difference > 0\n        team.add_member(users.first, parent.id)\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": false,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 19,
-        "lines_deleted": 19,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": "import",
-      "score": 0.625,
-      "reason": "Method `import` manipulates external state 6 times vs 0 local accesses.",
-      "location": {
-        "line": 204
-      },
-      "context": "  def self.import(row_hash, id, options, teamtype)\n    raise ArgumentError, 'Not enough fields on this line.' if row_hash.empty? || (row_hash[:teammembers].empty? && (options[:has_teamname] == 'true_first' || options[:has_teamname] == 'true_last')) || (row_hash[:teammembers].empty? && (options[:has_teamname] == 'true_first' || options[:has_teamname] == 'true_last'))\n    if options[:has_teamname] == 'true_first' || options[:has_teamname] == 'true_last'\n      name = row_hash[:teamname].to_s\n      team = where(['name =? && parent_id =?', name, id]).first\n      team_exists = !team.nil?\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.625,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 19,
-        "lines_deleted": 19,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-      "class": "Team",
-      "method": "export",
-      "score": 0.8125,
-      "reason": "Method `export` manipulates external state 9 times vs 0 local accesses.",
-      "location": {
-        "line": 248
-      },
-      "context": "  def self.export(csv, parent_id, options, teamtype)\n    if teamtype.is_a?(CourseTeam)\n      teams = CourseTeam.where(parent_id: parent_id)\n    elsif teamtype.is_a?(AssignmentTeam)\n      teams = AssignmentTeam.where(parent_id: parent_id)\n    end\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
-      },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-      "in_changed_code": true,
-      "near_changed_line": true,
-      "in_modified_method": true,
-      "diff_context": {
-        "lines_added": 19,
-        "lines_deleted": 19,
-        "methods_added": [
-          "self"
-        ],
-        "methods_removed": [
-          "self"
-        ]
-      }
-    },
-    {
-      "type": "SRP",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_teams_participant.rb",
-      "class": "TeamsParticipant",
-      "method": null,
-      "score": 0.5714285714285714,
-      "reason": "Class has 8 methods (limit: 7). Consider splitting responsibilities.",
-      "location": {
+        "file": "unknown",
         "line": 1
       },
-      "context": "class TeamsParticipant\n  # 8 methods defined\n  # Methods: name, delete, ...\nend",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::SRPDetector",
-        "config": {
-          "enabled": true,
-          "max_methods": 7,
-          "max_instantiations": 5,
-          "max_instance_vars": 6,
-          "min_methods_to_check": 3
-        }
-      },
-      "confidence": 0.6714285714285714,
-      "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-      "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+      "reason": "The delete method is responsible for destroying the team participant node, the participant record, and conditionally destroying the team if it becomes empty. This combines multiple responsibilities into a single method.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1318,28 +286,238 @@
       }
     },
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20131103014327_create_participant_score_views.rb",
-      "class": "CreateParticipantScoreViews",
-      "method": "up",
-      "score": 1.0,
-      "reason": "Method `up` manipulates external state 19 times vs 0 local accesses.",
+      "type": "Single Responsibility Principle",
       "location": {
-        "line": 2
+        "file": "unknown",
+        "line": 1
       },
-      "context": "  def self.up\n    execute <<-SQL\n      CREATE VIEW participant_score_views AS SELECT r.id response_id,s.answer,q.weight,qs.name questionaire_type,qs.max_question_score,t.id as team_id,user_id as participant_id , t.parent_id as assignment_id\n FROM answers s ,responses r, response_maps rm, questions q, questionnaires qs , teams_participants tu , teams t\n WHERE  rm.id = r.map_id AND r.id=s.response_id AND q.id = s.question_id AND qs.id = q.questionnaire_id    AND tu.team_id = rm.reviewee_id   AND tu.team_id = t.id\n    SQL\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
+      "reason": "The routes file contains a large number of resource definitions and routes for various controllers, which suggests it is handling multiple responsibilities related to routing for different parts of the application. This violates the Single Responsibility Principle as it makes the file difficult to maintain and understand.",
+      "confidence": 0.9,
+      "severity": "high",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 114,
+        "lines_deleted": 116,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Poor abstraction opportunities",
+      "location": {
+        "file": "unknown",
+        "line": 1
       },
-      "confidence": 1.0,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "reason": "The routes file has many similar resource definitions that could potentially be abstracted into shared routes or concerns, leading to a more organized and maintainable routing structure.",
+      "confidence": 0.85,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 114,
+        "lines_deleted": 116,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Code duplication (DRY violations)",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "There are multiple resources defined with similar collection routes (e.g., `get :list`, `post :create`, etc.) across different resources, indicating a lack of adherence to the DRY principle.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 114,
+        "lines_deleted": 116,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The 'up' method is responsible for both modifying the database schema (removing a column) and populating the 'TeamUserNode' model, which are two distinct responsibilities.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The 'up' method is responsible for multiple tasks: adding a column, adding a foreign key, fetching and creating participants, and updating team participants. This violates the Single Responsibility Principle as it combines database schema changes with business logic.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 6,
+        "lines_deleted": 6,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The 'up' method is responsible for multiple tasks: adding a column, back-filling data, and changing column null constraints. This violates the Single Responsibility Principle as it combines multiple responsibilities into one method.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 28,
+        "lines_deleted": 0,
+        "methods_added": [
+          "up",
+          "down"
+        ],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The #create method handles multiple responsibilities including user validation, team validation, and participant validation, which could be separated into distinct methods or services.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 179,
+        "lines_deleted": 0,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The #delete_selected method is responsible for both finding multiple participants and handling the deletion logic, which could be split into separate methods for clarity and maintainability.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 179,
+        "lines_deleted": 0,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The file contains a large number of factories for different classes, which suggests that it is handling multiple responsibilities related to object creation. Each factory should ideally be in its own file or module to adhere to the Single Responsibility Principle.",
+      "confidence": 0.9,
+      "severity": "high",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 504,
+        "lines_deleted": 510,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Code duplication (DRY violations)",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "There are multiple factories for different roles (e.g., role_of_administrator, role_of_superadministrator, etc.) and user types (admin, superadmin, student, etc.) that share similar attributes. This indicates a violation of the DRY principle, as the same attributes are repeated across different factories.",
+      "confidence": 0.85,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 504,
+        "lines_deleted": 510,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 42
+      },
+      "reason": "The test method preceding 'Assign grade' is also handling multiple responsibilities, including filling in forms, clicking buttons, and making assertions about the page content. This indicates a lack of separation of concerns.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 2,
+        "lines_deleted": 2,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 49
+      },
+      "reason": "The method appears to handle multiple responsibilities including user login, visiting a URL, and adding a reviewer, which could be separated into distinct methods for clarity and maintainability.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
@@ -1351,34 +529,181 @@
       }
     },
     {
-      "type": "INFORMATION_EXPERT",
-      "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20230415194444_add_participant_id_and_populate.rb",
-      "class": "AddParticipantIdAndPopulate",
-      "method": "up",
-      "score": 0.8125,
-      "reason": "Method `up` manipulates external state 9 times vs 0 local accesses.",
+      "type": "Method Length",
       "location": {
-        "line": 3
+        "file": "unknown",
+        "line": 49
       },
-      "context": "  def up\n    add_column :teams_participants, :participant_id, :integer, limit: 4, index: true\n    add_foreign_key :teams_participants, :participants\n    # firstly, fetch all TeamsUser rows\n    teams_participants = TeamsUser.all\n    # for each TeamsUser row\n",
-      "metadata": {
-        "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-        "config": {
-          "enabled": true,
-          "min_external_calls": 4,
-          "external_to_local_ratio": 2.0,
-          "tolerance": 1
-        }
+      "reason": "The method exceeds the recommended length of 40 lines, making it harder to read and maintain.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 1,
+        "lines_deleted": 1,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
       },
-      "confidence": 0.8125,
-      "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-      "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+      "reason": "The method participant_permissions is responsible for returning permissions for multiple roles (participant, reader, reviewer, submitter), which could be separated into distinct methods for clarity and single responsibility.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
       "in_changed_code": true,
       "near_changed_line": true,
       "in_modified_method": false,
       "diff_context": {
         "lines_added": 6,
         "lines_deleted": 6,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The method authorization is responsible for determining the role of the participant based on multiple conditions, which could be refactored into separate methods for each role to adhere to the Single Responsibility Principle.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 6,
+        "lines_deleted": 6,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The delete method handles multiple scenarios (deleting with and without associations, raising errors), which could be split into smaller methods to improve clarity and maintainability.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 6,
+        "lines_deleted": 6,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The method `add_member` is responsible for both checking if a user is already a member and adding them to the team, which combines multiple responsibilities.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 8,
+        "lines_deleted": 8,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The `import` method handles multiple scenarios for importing teams and managing duplicates, which violates the principle of having a single responsibility.",
+      "confidence": 0.85,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 8,
+        "lines_deleted": 8,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The `handle_duplicate` method is responsible for multiple actions based on the `handle_dups` option, which leads to a violation of the single responsibility principle.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 8,
+        "lines_deleted": 8,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "The method handles multiple responsibilities: checking if the inviter is on the team, validating the invited participant, and managing the team capacity. This could be broken down into smaller methods for clarity and maintainability.",
+      "confidence": 0.9,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 132,
+        "lines_deleted": 0,
+        "methods_added": [],
+        "methods_removed": []
+      }
+    },
+    {
+      "type": "Single Responsibility Principle",
+      "location": {
+        "file": "unknown",
+        "line": 1
+      },
+      "reason": "This method is responsible for both retrieving team members and ensuring they are User objects. It could be split into separate methods for fetching participants and converting them to User objects.",
+      "confidence": 0.8,
+      "severity": "medium",
+      "source": "llm",
+      "in_changed_code": true,
+      "near_changed_line": true,
+      "in_modified_method": false,
+      "diff_context": {
+        "lines_added": 132,
+        "lines_deleted": 0,
         "methods_added": [],
         "methods_removed": []
       }
@@ -1394,7 +719,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/grades_controller.rb",
@@ -1405,7 +731,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/invitations_controller.rb",
@@ -1416,7 +743,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/join_team_requests_controller.rb",
@@ -1427,7 +755,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/lottery_controller.rb",
@@ -1437,42 +766,9 @@
         "lines_added": 3,
         "lines_deleted": 3
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_lottery_controller.rb",
-          "class": "LotteryController",
-          "method": "create_new_teams_for_bidding_response",
-          "score": 0.75,
-          "reason": "Method `create_new_teams_for_bidding_response` manipulates external state 8 times vs 0 local accesses.",
-          "location": {
-            "line": 85
-          },
-          "context": "  def create_new_teams_for_bidding_response(teams, assignment, users_bidding_info)\n    teams.each do |user_ids|\n      if assignment.auto_assign_mentor\n        new_team = MentoredTeam.create_team_with_users(assignment.id, user_ids)\n      else\n        new_team = AssignmentTeam.create_team_with_users(assignment.id, user_ids)\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 3,
-            "lines_deleted": 3,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/pair_programming_controller.rb",
@@ -1482,8 +778,30 @@
         "lines_added": 4,
         "lines_deleted": 4
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The send_invitations method is responsible for multiple actions: updating the status of multiple users, updating the team status, and managing flash messages and redirection. This violates the Single Responsibility Principle as it combines different responsibilities.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 4,
+            "lines_deleted": 4,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/participants_controller.rb",
@@ -1493,83 +811,9 @@
         "lines_added": 5,
         "lines_deleted": 5
       },
-      "violations_count": 2,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
-          "class": "ParticipantsController",
-          "method": "get_user_info",
-          "score": 0.625,
-          "reason": "Method `get_user_info` manipulates external state 6 times vs 0 local accesses.",
-          "location": {
-            "line": 205
-          },
-          "context": "  def get_user_info(team_participant, assignment)\n    user = {}\n    user[:name] = team_participant.name\n    user[:fullname] = team_participant.fullname\n    # set by default\n    permission_granted = false\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 5,
-            "lines_deleted": 5,
-            "methods_added": [
-              "get_user_info"
-            ],
-            "methods_removed": [
-              "get_user_info"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_participants_controller.rb",
-          "class": "ParticipantsController",
-          "method": "get_signup_topics_for_assignment",
-          "score": 0.625,
-          "reason": "Method `get_signup_topics_for_assignment` manipulates external state 6 times vs 0 local accesses.",
-          "location": {
-            "line": 221
-          },
-          "context": "  def get_signup_topics_for_assignment(assignment_id, team_info, team_id)\n    signup_topics = SignUpTopic.where('assignment_id = ?', assignment_id)\n    if signup_topics.any?\n      has_topics = true\n      signup_topics.each do |signup_topic|\n        signup_topic.signed_up_teams.each do |signed_up_team|\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 5,
-            "lines_deleted": 5,
-            "methods_added": [
-              "get_user_info"
-            ],
-            "methods_removed": [
-              "get_user_info"
-            ]
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/popup_controller.rb",
@@ -1580,7 +824,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/review_mapping_controller.rb",
@@ -1590,108 +835,9 @@
         "lines_added": 10,
         "lines_deleted": 10
       },
-      "violations_count": 3,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
-          "class": "ReviewMappingController",
-          "method": "add_reviewer",
-          "score": 1.0,
-          "reason": "Method `add_reviewer` manipulates external state 12 times vs 0 local accesses.",
-          "location": {
-            "line": 54
-          },
-          "context": "  def add_reviewer\n    assignment = Assignment.find(params[:id])\n    topic_id = params[:topic_id]\n    user_id = User.where(name: params[:user][:name]).first.id\n    # If instructor want to assign one student to review his/her own artifact,\n    # it should be counted as \"self-review\" and we need to make /app/views/submitted_content/_selfreview.html.erb work.\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 10,
-            "lines_deleted": 10,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
-          "class": "ReviewMappingController",
-          "method": "automatic_review_mapping",
-          "score": 1.0,
-          "reason": "Method `automatic_review_mapping` manipulates external state 19 times vs 0 local accesses.",
-          "location": {
-            "line": 344
-          },
-          "context": "  def automatic_review_mapping\n    assignment_id = params[:id].to_i\n    assignment = Assignment.find(params[:id])\n    participants = AssignmentParticipant.where(parent_id: params[:id].to_i).to_a.select(&:can_review).shuffle!\n    teams = AssignmentTeam.where(parent_id: params[:id].to_i).to_a.shuffle!\n    max_team_size = Integer(params[:max_team_size]) # Assignment.find(assignment_id).max_team_size\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 10,
-            "lines_deleted": 10,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_review_mapping_controller.rb",
-          "class": "ReviewMappingController",
-          "method": "peer_review_strategy",
-          "score": 1.0,
-          "reason": "Method `peer_review_strategy` manipulates external state 40 times vs 0 local accesses.",
-          "location": {
-            "line": 515
-          },
-          "context": "  def peer_review_strategy(assignment_id, review_strategy, participants_hash)\n    teams = review_strategy.teams\n    participants = review_strategy.participants\n    num_participants = participants.size\n\n    teams.each_with_index do |team, iterator|\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 10,
-            "lines_deleted": 10,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/sign_up_sheet_controller.rb",
@@ -1701,75 +847,9 @@
         "lines_added": 6,
         "lines_deleted": 6
       },
-      "violations_count": 2,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
-          "class": "SignUpSheetController",
-          "method": "delete_signup_as_instructor",
-          "score": 1.0,
-          "reason": "Method `delete_signup_as_instructor` manipulates external state 16 times vs 0 local accesses.",
-          "location": {
-            "line": 290
-          },
-          "context": "  def delete_signup_as_instructor\n    # find participant using assignment using team and topic ids\n    team = Team.find(params[:id])\n    assignment = Assignment.find(team.parent_id)\n    user = TeamsParticipant.find_by(team_id: team.id).user\n    participant = AssignmentParticipant.find_by(user_id: user.id, parent_id: assignment.id)\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 6,
-            "lines_deleted": 6,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_sign_up_sheet_controller.rb",
-          "class": "SignUpSheetController",
-          "method": "switch_original_topic_to_approved_suggested_topic",
-          "score": 0.6875,
-          "reason": "Method `switch_original_topic_to_approved_suggested_topic` manipulates external state 7 times vs 0 local accesses.",
-          "location": {
-            "line": 424
-          },
-          "context": "  def switch_original_topic_to_approved_suggested_topic\n    assignment = AssignmentParticipant.find(params[:id]).assignment\n    team_id = TeamsParticipant.team_id(assignment.id, session[:user].id)\n\n    # Tmp variable to store topic id before change\n    original_topic_id = SignedUpTeam.topic_id(assignment.id.to_i, session[:user].id)\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 6,
-            "lines_deleted": 6,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/student_teams_controller.rb",
@@ -1779,46 +859,9 @@
         "lines_added": 8,
         "lines_deleted": 8
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_student_teams_controller.rb",
-          "class": "StudentTeamsController",
-          "method": "remove_participant",
-          "score": 0.75,
-          "reason": "Method `remove_participant` manipulates external state 8 times vs 0 local accesses.",
-          "location": {
-            "line": 122
-          },
-          "context": "  def remove_participant\n    # remove the record from teams_participants table\n    team_participant = TeamsParticipant.where(team_id: params[:team_id], user_id: student.user_id)\n    remove_team_participant(team_participant)\n    # if your old team does not have any members, delete the entry for the team\n    if TeamsParticipant.where(team_id: params[:team_id]).empty?\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 8,
-            "lines_deleted": 8,
-            "methods_added": [
-              "remove_team_participant"
-            ],
-            "methods_removed": [
-              "remove_team_user"
-            ]
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/suggestion_controller.rb",
@@ -1829,7 +872,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/teams_controller.rb",
@@ -1840,7 +884,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/teams_participants_controller.rb",
@@ -1850,120 +895,21 @@
         "lines_added": 71,
         "lines_deleted": 0
       },
-      "violations_count": 3,
+      "violations_count": 1,
       "violations": [
         {
-          "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
-          "class": "TeamsParticipantsController",
-          "method": null,
-          "score": 0.5714285714285714,
-          "reason": "Class has 8 methods (limit: 7). Consider splitting responsibilities.",
+          "type": "Single Responsibility Principle",
           "location": {
+            "file": "unknown",
             "line": 1
           },
-          "context": "class TeamsParticipantsController\n  # 8 methods defined\n  # Methods: index, new, create, destroy, delete_selected, ...\nend",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::SRPDetector",
-            "config": {
-              "enabled": true,
-              "max_methods": 7,
-              "max_instantiations": 5,
-              "max_instance_vars": 6,
-              "min_methods_to_check": 3
-            }
-          },
-          "confidence": 0.6714285714285714,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+          "reason": "The create method handles multiple responsibilities: finding a user, checking participant registration, creating a TeamsParticipant, and handling flash messages. This could be refactored into separate methods to improve clarity and maintainability.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 71,
-            "lines_deleted": 0,
-            "methods_added": [
-              "index",
-              "new",
-              "create",
-              "destroy",
-              "delete_selected",
-              "set_team",
-              "set_member",
-              "join_params"
-            ],
-            "methods_removed": []
-          }
-        },
-        {
-          "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
-          "class": "TeamsParticipantsController",
-          "method": null,
-          "score": 0.6666666666666666,
-          "reason": "Class has 8 instance variables (limit: 6). Too much state suggests multiple responsibilities.",
-          "location": {
-            "line": 1
-          },
-          "context": "# Instance variables: @assignmen, @team, @teams_participant, @assignment, @teams_participants, @member",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::SRPDetector",
-            "config": {
-              "enabled": true,
-              "max_methods": 7,
-              "max_instantiations": 5,
-              "max_instance_vars": 6,
-              "min_methods_to_check": 3
-            }
-          },
-          "confidence": 0.7666666666666666,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Review the class responsibilities and consider splitting into focused classes.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 71,
-            "lines_deleted": 0,
-            "methods_added": [
-              "index",
-              "new",
-              "create",
-              "destroy",
-              "delete_selected",
-              "set_team",
-              "set_member",
-              "join_params"
-            ],
-            "methods_removed": []
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_controllers_teams_participants_controller.rb",
-          "class": "TeamsParticipantsController",
-          "method": "create",
-          "score": 1.0,
-          "reason": "Method `create` manipulates external state 12 times vs 4 local accesses.",
-          "location": {
-            "line": 17
-          },
-          "context": "  def create\n    user = User.find_by(name: join_params[:user_name])\n    unless user\n      flash.now[:error] = \"No user found with name #{join_params[:user_name].inspect}\"\n      return render :new, status: :unprocessable_entity\n    end\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": true,
           "diff_context": {
             "lines_added": 71,
             "lines_deleted": 0,
@@ -1980,7 +926,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/teams_users_controller.rb",
@@ -1991,7 +938,8 @@
         "lines_deleted": 112
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/controllers/users_controller.rb",
@@ -2002,7 +950,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/assignment_helper.rb",
@@ -2012,42 +961,9 @@
         "lines_added": 3,
         "lines_deleted": 3
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_assignment_helper.rb",
-          "class": "AssignmentHelper",
-          "method": "get_data_for_list_submissions",
-          "score": 0.8125,
-          "reason": "Method `get_data_for_list_submissions` manipulates external state 9 times vs 1 local accesses.",
-          "location": {
-            "line": 78
-          },
-          "context": "  def get_data_for_list_submissions(team)\n    teams_participants = TeamsParticipant.where(team_id: team.id)\n    topic = SignedUpTeam.where(team_id: team.id).first.try :topic\n    topic_identifier = topic.try :topic_identifier\n    topic_name = topic.try :topic_name\n    users_for_curr_team = []\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 3,
-            "lines_deleted": 3,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/manage_team_helper.rb",
@@ -2057,8 +973,34 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The method 'create_team_participants' is responsible for both validating the user and adding the user to the team, which violates the Single Responsibility Principle.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [
+              "create_team_participants"
+            ],
+            "methods_removed": [
+              "create_team_users"
+            ]
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/review_mapping_helper.rb",
@@ -2069,7 +1011,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/sign_up_sheet_helper.rb",
@@ -2079,75 +1022,9 @@
         "lines_added": 7,
         "lines_deleted": 7
       },
-      "violations_count": 2,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
-          "class": "SignUpSheetHelper",
-          "method": "get_intelligent_topic_row",
-          "score": 0.9375,
-          "reason": "Method `get_intelligent_topic_row` manipulates external state 11 times vs 0 local accesses.",
-          "location": {
-            "line": 33
-          },
-          "context": "  def get_intelligent_topic_row(topic, selected_topics, max_team_size = 3)\n    row_html = ''\n    if selected_topics.present?\n      selected_topics.each do |selected_topic|\n        row_html = if (selected_topic.topic_id == topic.id) && !selected_topic.is_waitlisted\n                     '<tr bgcolor=\"yellow\">'\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.9375,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 7,
-            "lines_deleted": 7,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_helpers_sign_up_sheet_helper.rb",
-          "class": "SignUpSheetHelper",
-          "method": "render_participant_info",
-          "score": 1.0,
-          "reason": "Method `render_participant_info` manipulates external state 15 times vs 0 local accesses.",
-          "location": {
-            "line": 59
-          },
-          "context": "  def render_participant_info(topic, assignment, participants)\n    html = ''\n    if participants.present?\n      chooser_present = false\n      participants.each do |participant|\n        next unless topic.id == participant.topic_id\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 7,
-            "lines_deleted": 7,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/teams_participants_helper.rb",
@@ -2158,7 +1035,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/helpers/teams_users_helper.rb",
@@ -2169,7 +1047,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/mailers/mail_worker.rb",
@@ -2180,7 +1059,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/assignment.rb",
@@ -2191,7 +1071,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/assignment_participant.rb",
@@ -2201,46 +1082,9 @@
         "lines_added": 5,
         "lines_deleted": 5
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_participant.rb",
-          "class": "AssignmentParticipant",
-          "method": "review_file_path",
-          "score": 1.0,
-          "reason": "Method `review_file_path` manipulates external state 12 times vs 0 local accesses.",
-          "location": {
-            "line": 171
-          },
-          "context": "  def review_file_path(response_map_id = nil, participant = nil)\n    if response_map_id.nil?\n      return if participant.nil?\n\n      no_team_path = assignment.path + '/' + participant.name.parameterize(separator: '_') + '_review'\n      return no_team_path if participant.team.nil?\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 5,
-            "lines_deleted": 5,
-            "methods_added": [
-              "team_participant"
-            ],
-            "methods_removed": [
-              "team_user"
-            ]
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/assignment_team.rb",
@@ -2250,42 +1094,9 @@
         "lines_added": 6,
         "lines_deleted": 6
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_assignment_team.rb",
-          "class": "AssignmentTeam",
-          "method": "team",
-          "score": 0.6875,
-          "reason": "Method `team` manipulates external state 7 times vs 0 local accesses.",
-          "location": {
-            "line": 212
-          },
-          "context": "  def self.team(participant)\n    return nil if participant.nil?\n\n    team = nil\n    teams_participants = TeamsParticipant.where(user_id: participant.user_id)\n    return nil unless teams_participants\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 6,
-            "lines_deleted": 6,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/cake.rb",
@@ -2295,42 +1106,9 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_cake.rb",
-          "class": "Cake",
-          "method": "get_answers_for_teammatereview",
-          "score": 0.6875,
-          "reason": "Method `get_answers_for_teammatereview` manipulates external state 7 times vs 0 local accesses.",
-          "location": {
-            "line": 107
-          },
-          "context": "  def get_answers_for_teammatereview(team_id, question_id, participant_id, assignment_id, reviewee_id)\n    # get the reviewer's team members for the currently answered question\n    team_members = Participant.joins(user: :teams_participants).where('teams_participants.team_id in (?) and participants.parent_id in (?)', team_id, assignment_id).ids\n    # get the reviewer's ratings for his team members\n    Answer.joins([{ response: :response_map }, :question]).where(\"response_maps.reviewee_id in (?) and response_maps.reviewed_object_id = (?)\n      and answer is not null and response_maps.reviewer_id in (?) and answers.question_id in (?) and response_maps.reviewee_id not in (?)\", team_members, assignment_id, participant_id, question_id, reviewee_id).to_a\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 2,
-            "lines_deleted": 2,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/course_team.rb",
@@ -2341,7 +1119,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/invitation.rb",
@@ -2352,7 +1131,8 @@
         "lines_deleted": 12
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/mentor_management.rb",
@@ -2362,42 +1142,9 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentor_management.rb",
-          "class": "MentorManagement",
-          "method": "assign_mentor",
-          "score": 0.6875,
-          "reason": "Method `assign_mentor` manipulates external state 7 times vs 0 local accesses.",
-          "location": {
-            "line": 43
-          },
-          "context": "  def self.assign_mentor(assignment_id, team_id)\n    assignment = Assignment.find(assignment_id)\n    team = Team.find(team_id)\n\n    # RuboCop 'use guard clause instead of nested conditionals'\n    # return if assignments can't accept mentors\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.6875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 2,
-            "lines_deleted": 2,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/mentored_team.rb",
@@ -2410,28 +1157,15 @@
       "violations_count": 1,
       "violations": [
         {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_mentored_team.rb",
-          "class": "MentoredTeam",
-          "method": "add_member",
-          "score": 0.625,
-          "reason": "Method `add_member` manipulates external state 6 times vs 0 local accesses.",
+          "type": "Single Responsibility Principle",
           "location": {
-            "line": 4
+            "file": "unknown",
+            "line": 1
           },
-          "context": "    def add_member(user, _assignment_id = nil)\n        raise \"The user #{user.name} is already a member of the team #{name}\" if user?(user)\n    \n        can_add_member = false\n        unless full?\n          can_add_member = true\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "reason": "The add_member method is responsible for adding a member, logging the action, and assigning a mentor, which are distinct responsibilities.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2442,7 +1176,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/participant.rb",
@@ -2452,42 +1187,9 @@
         "lines_added": 3,
         "lines_deleted": 3
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_participant.rb",
-          "class": "Participant",
-          "method": "force_delete",
-          "score": 0.625,
-          "reason": "Method `force_delete` manipulates external state 6 times vs 0 local accesses.",
-          "location": {
-            "line": 58
-          },
-          "context": "  def force_delete(maps)\n    maps && maps.each(&:destroy)\n    if team && (team.teams_participants.length == 1)\n      team.delete\n    elsif team\n      team.teams_participants.each { |teams_participant| teams_participant.destroy if teams_participant.user_id == id }\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 3,
-            "lines_deleted": 3,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/review_response_map.rb",
@@ -2498,7 +1200,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/sign_up_sheet.rb",
@@ -2508,42 +1211,38 @@
         "lines_added": 1,
         "lines_deleted": 1
       },
-      "violations_count": 0,
-      "violations": []
-    },
-    {
-      "filename": "app/models/sign_up_topic.rb",
-      "status": "modified",
-      "diff_summary": "1 addition(s), 1 deletion(s) in 1 hunk(s)",
-      "changes_analysis": {
-        "lines_added": 1,
-        "lines_deleted": 1
-      },
-      "violations_count": 1,
+      "violations_count": 2,
       "violations": [
         {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_sign_up_topic.rb",
-          "class": "SignUpTopic",
-          "method": "import",
-          "score": 0.625,
-          "reason": "Method `import` manipulates external state 6 times vs 0 local accesses.",
+          "type": "Single Responsibility Principle",
           "location": {
-            "line": 20
+            "file": "unknown",
+            "line": 1
           },
-          "context": "  def self.import(row_hash, session, _id = nil)\n    if row_hash.length < 3\n      raise ArgumentError, 'The CSV File expects the format: Topic identifier, Topic name, Max choosers, Topic Category (optional), Topic Description (Optional), Topic Link (optional).'\n    end\n\n    topic = SignUpTopic.where(topic_name: row_hash[:topic_name], assignment_id: session[:assignment_id]).first\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
+          "reason": "The method `signup_team` is responsible for both finding or creating a team and signing up a team for a topic, which violates the Single Responsibility Principle.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 1,
+            "lines_deleted": 1,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
           },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "reason": "The `SignUpSheet` class appears to handle multiple responsibilities: managing sign-up processes and team management, which could be separated into distinct classes.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2554,7 +1253,20 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
+    },
+    {
+      "filename": "app/models/sign_up_topic.rb",
+      "status": "modified",
+      "diff_summary": "1 addition(s), 1 deletion(s) in 1 hunk(s)",
+      "changes_analysis": {
+        "lines_added": 1,
+        "lines_deleted": 1
+      },
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/signed_up_team.rb",
@@ -2564,157 +1276,9 @@
         "lines_added": 6,
         "lines_deleted": 6
       },
-      "violations_count": 4,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-          "class": "SignedUpTeam",
-          "method": "find_team_participants",
-          "score": 1.0,
-          "reason": "Method `find_team_participants` manipulates external state 29 times vs 5 local accesses.",
-          "location": {
-            "line": 9
-          },
-          "context": "  def self.find_team_participants(assignment_id, ip_address = nil)\n    @participants = SignedUpTeam.joins('INNER JOIN sign_up_topics ON signed_up_teams.topic_id = sign_up_topics.id')\n                                .select('signed_up_teams.id as id, sign_up_topics.id as topic_id, sign_up_topics.topic_name as name,\n                                  sign_up_topics.topic_name as team_name_placeholder, sign_up_topics.topic_name as user_name_placeholder,\n                                  signed_up_teams.is_waitlisted as is_waitlisted, signed_up_teams.team_id as team_id')\n                                .where('sign_up_topics.assignment_id = ?', assignment_id)\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 6,
-            "lines_deleted": 6,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-          "class": "SignedUpTeam",
-          "method": "find_user_signup_topics",
-          "score": 0.75,
-          "reason": "Method `find_user_signup_topics` manipulates external state 8 times vs 0 local accesses.",
-          "location": {
-            "line": 47
-          },
-          "context": "  def self.find_user_signup_topics(assignment_id, team_id)\n    SignedUpTeam.joins('INNER JOIN sign_up_topics ON signed_up_teams.topic_id = sign_up_topics.id')\n                .select('sign_up_topics.id as topic_id, sign_up_topics.topic_name as topic_name, signed_up_teams.is_waitlisted as is_waitlisted,\n                  signed_up_teams.preference_priority_number as preference_priority_number')\n                .where('sign_up_topics.assignment_id = ? and signed_up_teams.team_id = ?', assignment_id, team_id)\n  end\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 6,
-            "lines_deleted": 6,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-          "class": "SignedUpTeam",
-          "method": "release_topics_selected_by_team_for_assignment",
-          "score": 0.75,
-          "reason": "Method `release_topics_selected_by_team_for_assignment` manipulates external state 8 times vs 0 local accesses.",
-          "location": {
-            "line": 55
-          },
-          "context": "  def self.release_topics_selected_by_team_for_assignment(team_id, assignment_id)\n    old_teams_signups = SignedUpTeam.where(team_id: team_id)\n\n    # If the team has signed up for the topic and they are on the waitlist then remove that team from the waitlist.\n    unless old_teams_signups.nil?\n      old_teams_signups.each do |old_teams_signup|\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.75,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": false,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 6,
-            "lines_deleted": 6,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "OVERUSE_CLASS_METHODS",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_signed_up_team.rb",
-          "class": "SignedUpTeam",
-          "method": null,
-          "score": 1.0,
-          "reason": "Class has 8 class methods but only 0 instance method(s). Consider using instance methods for better OO design.",
-          "location": {
-            "line": 1
-          },
-          "context": "class SignedUpTeam\n  # Class methods (8):\n  #   def self.find_team_participants\n  #   def self.find_team_participants\n  #   def self.find_user_signup_topics\n  #   def self.release_topics_selected_by_team_for_assignment\n  #   def self.topic_id\n  #   ... 3 more\n  # Instance methods (0):\nend",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::OveruseClassMethodsDetector",
-            "config": {
-              "enabled": true,
-              "min_class_methods": 4,
-              "max_instance_methods": 1,
-              "class_to_instance_ratio": 3.0
-            }
-          },
-          "confidence": 1.0,
-          "justification": "High ratio of class methods to instance methods suggests procedural design.",
-          "suggestion": "Consider refactoring to use instance methods with proper object initialization.",
-          "in_changed_code": true,
-          "near_changed_line": false,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 6,
-            "lines_deleted": 6,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/tag_prompt_deployment.rb",
@@ -2724,42 +1288,9 @@
         "lines_added": 3,
         "lines_deleted": 3
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_tag_prompt_deployment.rb",
-          "class": "TagPromptDeployment",
-          "method": "get_number_of_taggable_answers",
-          "score": 0.875,
-          "reason": "Method `get_number_of_taggable_answers` manipulates external state 10 times vs 0 local accesses.",
-          "location": {
-            "line": 13
-          },
-          "context": "  def get_number_of_taggable_answers(user_id)\n    team = Team.joins(:teams_participants).where(team_participants: { parent_id: assignment_id }, user_id: user_id)\n    responses = Response.joins(:response_maps).where(response_maps: { reviewed_object_id: assignment.id, reviewee_id: team.id })\n    questions = Question.where(questionnaire_id: questionnaire.id, type: question_type)\n\n    unless responses.empty? || questions.empty?\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 3,
-            "lines_deleted": 3,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/team.rb",
@@ -2769,32 +1300,18 @@
         "lines_added": 19,
         "lines_deleted": 19
       },
-      "violations_count": 8,
+      "violations_count": 4,
       "violations": [
         {
-          "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": null,
-          "score": 1.0,
-          "reason": "Class has 27 methods (limit: 7). Consider splitting responsibilities.",
+          "type": "Single Responsibility Principle",
           "location": {
+            "file": "unknown",
             "line": 1
           },
-          "context": "class Team\n  # 27 methods defined\n  # Methods: participants, responses, delete, node_type, author_names, ...\nend",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::SRPDetector",
-            "config": {
-              "enabled": true,
-              "max_methods": 7,
-              "max_instantiations": 5,
-              "max_instance_vars": 6,
-              "min_methods_to_check": 3
-            }
-          },
-          "confidence": 0.95,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+          "reason": "The delete method is responsible for deleting the team and its associated participants and node, which combines multiple responsibilities into one method.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -2810,252 +1327,66 @@
           }
         },
         {
-          "type": "ISP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": null,
-          "score": 0.55,
-          "reason": "Class `Team` exposes 11 public methods (limit: 10). Consider splitting the interface.",
+          "type": "Single Responsibility Principle",
           "location": {
+            "file": "unknown",
             "line": 1
           },
-          "context": "# Public methods: participants, responses, delete, node_type, author_names, user?...",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::ISPDetector",
-            "config": {
-              "enabled": true,
-              "max_module_methods": 6,
-              "max_public_methods": 10
-            }
+          "reason": "The add_member method handles multiple responsibilities: checking if the user is already a member, adding the user to the team, creating associated nodes, and logging the action.",
+          "confidence": 0.85,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 19,
+            "lines_deleted": 19,
+            "methods_added": [
+              "self"
+            ],
+            "methods_removed": [
+              "self"
+            ]
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
           },
+          "reason": "The copy_members method is responsible for copying members from one team to another, which could be considered a separate concern from the Team class's primary responsibilities.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 19,
+            "lines_deleted": 19,
+            "methods_added": [
+              "self"
+            ],
+            "methods_removed": [
+              "self"
+            ]
+          }
+        },
+        {
+          "type": "Tight Coupling",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The add_member method directly interacts with TeamsParticipant and TeamUserNode, creating tight coupling between these classes and the Team class.",
           "confidence": 0.75,
-          "justification": "Heuristic fallback confirmation based on strong static signals.",
-          "suggestion": "Extract collaborators and follow the cited principle.",
+          "severity": "medium",
+          "source": "llm",
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 19,
-            "lines_deleted": 19,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": "add_member",
-          "score": 0.625,
-          "reason": "Method `add_member` manipulates external state 6 times vs 0 local accesses.",
-          "location": {
-            "line": 80
-          },
-          "context": "  def add_member(user, _assignment_id = nil)\n    raise \"The user #{user.name} is already a member of the team #{name}\" if user?(user)\n\n    can_add_member = false\n    unless full?\n      can_add_member = true\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 19,
-            "lines_deleted": 19,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": "randomize_all_by_parent",
-          "score": 1.0,
-          "reason": "Method `randomize_all_by_parent` manipulates external state 18 times vs 0 local accesses.",
-          "location": {
-            "line": 128
-          },
-          "context": "  def self.randomize_all_by_parent(parent, team_type, min_team_size)\n    participants = Participant.where(parent_id: parent.id, type: parent.class.to_s + 'Participant', can_mentor: [false, nil])\n    participants = participants.sort { rand(-1..1) }\n    users = participants.map { |p| User.find(p.user_id) }.to_a\n    # find teams still need team members and users who are not in any team\n    teams = Team.where(parent_id: parent.id, type: parent.class.to_s + 'Team').to_a\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 19,
-            "lines_deleted": 19,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": "create_team_from_single_users",
-          "score": 0.875,
-          "reason": "Method `create_team_from_single_users` manipulates external state 10 times vs 0 local accesses.",
-          "location": {
-            "line": 150
-          },
-          "context": "  def self.create_team_from_single_users(min_team_size, parent, team_type, users)\n    num_of_teams = users.length.fdiv(min_team_size).ceil\n    next_team_member_index = 0\n    (1..num_of_teams).to_a.each do |i|\n      team = Object.const_get(team_type + 'Team').create(name: 'Team_' + i.to_s, parent_id: parent.id)\n      TeamNode.create(parent_id: parent.id, node_object_id: team.id)\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.875,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": false,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 19,
-            "lines_deleted": 19,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": "assign_single_users_to_teams",
-          "score": 0.8125,
-          "reason": "Method `assign_single_users_to_teams` manipulates external state 9 times vs 0 local accesses.",
-          "location": {
-            "line": 167
-          },
-          "context": "  def self.assign_single_users_to_teams(min_team_size, parent, teams, users)\n    teams.each do |team|\n      curr_team_size = Team.size(team.id)\n      member_num_difference = min_team_size - curr_team_size\n      while member_num_difference > 0\n        team.add_member(users.first, parent.id)\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": false,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 19,
-            "lines_deleted": 19,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": "import",
-          "score": 0.625,
-          "reason": "Method `import` manipulates external state 6 times vs 0 local accesses.",
-          "location": {
-            "line": 204
-          },
-          "context": "  def self.import(row_hash, id, options, teamtype)\n    raise ArgumentError, 'Not enough fields on this line.' if row_hash.empty? || (row_hash[:teammembers].empty? && (options[:has_teamname] == 'true_first' || options[:has_teamname] == 'true_last')) || (row_hash[:teammembers].empty? && (options[:has_teamname] == 'true_first' || options[:has_teamname] == 'true_last'))\n    if options[:has_teamname] == 'true_first' || options[:has_teamname] == 'true_last'\n      name = row_hash[:teamname].to_s\n      team = where(['name =? && parent_id =?', name, id]).first\n      team_exists = !team.nil?\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.625,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": true,
-          "diff_context": {
-            "lines_added": 19,
-            "lines_deleted": 19,
-            "methods_added": [
-              "self"
-            ],
-            "methods_removed": [
-              "self"
-            ]
-          }
-        },
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_team.rb",
-          "class": "Team",
-          "method": "export",
-          "score": 0.8125,
-          "reason": "Method `export` manipulates external state 9 times vs 0 local accesses.",
-          "location": {
-            "line": 248
-          },
-          "context": "  def self.export(csv, parent_id, options, teamtype)\n    if teamtype.is_a?(CourseTeam)\n      teams = CourseTeam.where(parent_id: parent_id)\n    elsif teamtype.is_a?(AssignmentTeam)\n      teams = AssignmentTeam.where(parent_id: parent_id)\n    end\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": true,
           "diff_context": {
             "lines_added": 19,
             "lines_deleted": 19,
@@ -3067,7 +1398,8 @@
             ]
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/team_user_node.rb",
@@ -3078,7 +1410,8 @@
         "lines_deleted": 5
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/teams_participant.rb",
@@ -3091,29 +1424,15 @@
       "violations_count": 1,
       "violations": [
         {
-          "type": "SRP",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/app_models_teams_participant.rb",
-          "class": "TeamsParticipant",
-          "method": null,
-          "score": 0.5714285714285714,
-          "reason": "Class has 8 methods (limit: 7). Consider splitting responsibilities.",
+          "type": "Single Responsibility Principle",
           "location": {
+            "file": "unknown",
             "line": 1
           },
-          "context": "class TeamsParticipant\n  # 8 methods defined\n  # Methods: name, delete, ...\nend",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::SRPDetector",
-            "config": {
-              "enabled": true,
-              "max_methods": 7,
-              "max_instantiations": 5,
-              "max_instance_vars": 6,
-              "min_methods_to_check": 3
-            }
-          },
-          "confidence": 0.6714285714285714,
-          "justification": "Heuristic analysis indicates the class may have multiple responsibilities.",
-          "suggestion": "Consider extracting related methods into separate classes (e.g., Service Objects, Query Objects).",
+          "reason": "The delete method is responsible for destroying the team participant node, the participant record, and conditionally destroying the team if it becomes empty. This combines multiple responsibilities into a single method.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -3133,7 +1452,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "app/models/teams_user.rb",
@@ -3144,7 +1464,8 @@
         "lines_deleted": 76
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "app/models/user.rb",
@@ -3155,7 +1476,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "config/routes.rb",
@@ -3165,8 +1487,70 @@
         "lines_added": 114,
         "lines_deleted": 116
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 3,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The routes file contains a large number of resource definitions and routes for various controllers, which suggests it is handling multiple responsibilities related to routing for different parts of the application. This violates the Single Responsibility Principle as it makes the file difficult to maintain and understand.",
+          "confidence": 0.9,
+          "severity": "high",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 114,
+            "lines_deleted": 116,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Poor abstraction opportunities",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The routes file has many similar resource definitions that could potentially be abstracted into shared routes or concerns, leading to a more organized and maintainable routing structure.",
+          "confidence": 0.85,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 114,
+            "lines_deleted": 116,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Code duplication (DRY violations)",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "There are multiple resources defined with similar collection routes (e.g., `get :list`, `post :create`, etc.) across different resources, indicating a lack of adherence to the DRY principle.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 114,
+            "lines_deleted": 116,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/002_initialize_custom.rb",
@@ -3177,7 +1561,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/019_create_teams_users.rb",
@@ -3188,7 +1573,8 @@
         "lines_deleted": 7
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/066_create_team_user_nodes.rb",
@@ -3198,8 +1584,30 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The 'up' method is responsible for both modifying the database schema (removing a column) and populating the 'TeamUserNode' model, which are two distinct responsibilities.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20121018001330_change_teams_users_to_teams_participants.rb",
@@ -3210,7 +1618,8 @@
         "lines_deleted": 8
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20131103014327_create_participant_score_views.rb",
@@ -3220,42 +1629,9 @@
         "lines_added": 1,
         "lines_deleted": 1
       },
-      "violations_count": 1,
-      "violations": [
-        {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20131103014327_create_participant_score_views.rb",
-          "class": "CreateParticipantScoreViews",
-          "method": "up",
-          "score": 1.0,
-          "reason": "Method `up` manipulates external state 19 times vs 0 local accesses.",
-          "location": {
-            "line": 2
-          },
-          "context": "  def self.up\n    execute <<-SQL\n      CREATE VIEW participant_score_views AS SELECT r.id response_id,s.answer,q.weight,qs.name questionaire_type,qs.max_question_score,t.id as team_id,user_id as participant_id , t.parent_id as assignment_id\n FROM answers s ,responses r, response_maps rm, questions q, questionnaires qs , teams_participants tu , teams t\n WHERE  rm.id = r.map_id AND r.id=s.response_id AND q.id = s.question_id AND qs.id = q.questionnaire_id    AND tu.team_id = rm.reviewee_id   AND tu.team_id = t.id\n    SQL\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 1.0,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
-          "in_changed_code": true,
-          "near_changed_line": true,
-          "in_modified_method": false,
-          "diff_context": {
-            "lines_added": 1,
-            "lines_deleted": 1,
-            "methods_added": [],
-            "methods_removed": []
-          }
-        }
-      ]
+      "violations_count": 0,
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20141111010259_add_index_to_response_maps.rb",
@@ -3266,7 +1642,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20141204022200_add_team_index_to_teams_users.rb",
@@ -3277,7 +1654,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20150527105416_convert_all_individual_assignments_to_one_member_team_assignments.rb",
@@ -3288,7 +1666,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20211110161054_add_duty_id_to_teams_users.rb",
@@ -3299,7 +1678,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20220405141744_add_pair_programming_status_to_teams_users.rb",
@@ -3310,7 +1690,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20230415194444_add_participant_id_and_populate.rb",
@@ -3323,28 +1704,15 @@
       "violations_count": 1,
       "violations": [
         {
-          "type": "INFORMATION_EXPERT",
-          "file": "C:/Users/sai91/Downloads/ruby-code-parser/temp_downloads/db_migrate_20230415194444_add_participant_id_and_populate.rb",
-          "class": "AddParticipantIdAndPopulate",
-          "method": "up",
-          "score": 0.8125,
-          "reason": "Method `up` manipulates external state 9 times vs 0 local accesses.",
+          "type": "Single Responsibility Principle",
           "location": {
-            "line": 3
+            "file": "unknown",
+            "line": 1
           },
-          "context": "  def up\n    add_column :teams_participants, :participant_id, :integer, limit: 4, index: true\n    add_foreign_key :teams_participants, :participants\n    # firstly, fetch all TeamsUser rows\n    teams_participants = TeamsUser.all\n    # for each TeamsUser row\n",
-          "metadata": {
-            "detector": "RubyCodeParser::Detectors::InformationExpertDetector",
-            "config": {
-              "enabled": true,
-              "min_external_calls": 4,
-              "external_to_local_ratio": 2.0,
-              "tolerance": 1
-            }
-          },
-          "confidence": 0.8125,
-          "justification": "Method appears to have 'feature envy' - it manipulates external state more than its own.",
-          "suggestion": "Consider moving this method to the class whose data it primarily uses.",
+          "reason": "The 'up' method is responsible for multiple tasks: adding a column, adding a foreign key, fetching and creating participants, and updating team participants. This violates the Single Responsibility Principle as it combines database schema changes with business logic.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
           "in_changed_code": true,
           "near_changed_line": true,
           "in_modified_method": false,
@@ -3355,7 +1723,8 @@
             "methods_removed": []
           }
         }
-      ]
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240319000001_rename_teams_users_to_teams_participants.rb",
@@ -3366,7 +1735,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240320000002_add_participant_id_to_teams_participants.rb",
@@ -3376,8 +1746,33 @@
         "lines_added": 28,
         "lines_deleted": 0
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The 'up' method is responsible for multiple tasks: adding a column, back-filling data, and changing column null constraints. This violates the Single Responsibility Principle as it combines multiple responsibilities into one method.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 28,
+            "lines_deleted": 0,
+            "methods_added": [
+              "up",
+              "down"
+            ],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240320000003_remove_user_id_from_teams_participants.rb",
@@ -3388,7 +1783,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate/20240320000004_add_fks_to_teams_participants.rb",
@@ -3399,7 +1795,8 @@
         "lines_deleted": 0
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/migrate_save/020_teams_users.rb",
@@ -3410,7 +1807,8 @@
         "lines_deleted": 5
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "db/schema.rb",
@@ -3421,7 +1819,8 @@
         "lines_deleted": 11
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/advertise_for_partner_controller_spec.rb",
@@ -3432,7 +1831,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/invitations_controller_spec.rb",
@@ -3443,7 +1843,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/lottery_controller_spec.rb",
@@ -3454,7 +1855,8 @@
         "lines_deleted": 12
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/pair_programming_controller_spec.rb",
@@ -3465,7 +1867,8 @@
         "lines_deleted": 6
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/popup_controller_spec.rb",
@@ -3476,7 +1879,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/review_mapping_controller_spec.rb",
@@ -3487,7 +1891,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/sign_up_sheet_controller_spec.rb",
@@ -3498,7 +1903,8 @@
         "lines_deleted": 5
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/student_teams_controller_spec.rb",
@@ -3509,7 +1915,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/teams_participants_controller_spec.rb",
@@ -3519,8 +1926,50 @@
         "lines_added": 179,
         "lines_deleted": 0
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 2,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The #create method handles multiple responsibilities including user validation, team validation, and participant validation, which could be separated into distinct methods or services.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 179,
+            "lines_deleted": 0,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The #delete_selected method is responsible for both finding multiple participants and handling the deletion logic, which could be split into separate methods for clarity and maintainability.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 179,
+            "lines_deleted": 0,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "spec/controllers/teams_users_controller_spec.rb",
@@ -3531,7 +1980,8 @@
         "lines_deleted": 340
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/factories/factories.rb",
@@ -3541,8 +1991,50 @@
         "lines_added": 504,
         "lines_deleted": 510
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 2,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The file contains a large number of factories for different classes, which suggests that it is handling multiple responsibilities related to object creation. Each factory should ideally be in its own file or module to adhere to the Single Responsibility Principle.",
+          "confidence": 0.9,
+          "severity": "high",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 504,
+            "lines_deleted": 510,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Code duplication (DRY violations)",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "There are multiple factories for different roles (e.g., role_of_administrator, role_of_superadministrator, etc.) and user types (admin, superadmin, student, etc.) that share similar attributes. This indicates a violation of the DRY principle, as the same attributes are repeated across different factories.",
+          "confidence": 0.85,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 504,
+            "lines_deleted": 510,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "spec/features/airbrake_exception_errors_feature_tests_spec.rb",
@@ -3553,7 +2045,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/assignment_team_member_spec.rb",
@@ -3564,7 +2057,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/bookmark_review_spec.rb",
@@ -3575,7 +2069,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/instructor_do_review_spec.rb",
@@ -3585,8 +2080,30 @@
         "lines_added": 2,
         "lines_deleted": 2
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 1,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 42
+          },
+          "reason": "The test method preceding 'Assign grade' is also handling multiple responsibilities, including filling in forms, clicking buttons, and making assertions about the page content. This indicates a lack of separation of concerns.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 2,
+            "lines_deleted": 2,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "spec/features/list_teams_spec.rb",
@@ -3597,7 +2114,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/peer_review_spec.rb",
@@ -3608,7 +2126,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/quiz_spec.rb",
@@ -3619,7 +2138,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/review_mapping_spec.rb",
@@ -3629,8 +2149,50 @@
         "lines_added": 1,
         "lines_deleted": 1
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 2,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 49
+          },
+          "reason": "The method appears to handle multiple responsibilities including user login, visiting a URL, and adding a reviewer, which could be separated into distinct methods for clarity and maintainability.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 1,
+            "lines_deleted": 1,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Method Length",
+          "location": {
+            "file": "unknown",
+            "line": 49
+          },
+          "reason": "The method exceeds the recommended length of 40 lines, making it harder to read and maintain.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 1,
+            "lines_deleted": 1,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "spec/features/teams_as_reviewers_spec.rb",
@@ -3641,7 +2203,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/features/view_team_spec.rb",
@@ -3652,7 +2215,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/helpers/review_mapping_helper_spec.rb",
@@ -3663,7 +2227,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/assignment_participant_spec.rb",
@@ -3674,7 +2239,8 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/assignment_spec.rb",
@@ -3685,7 +2251,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/assignment_team_spec.rb",
@@ -3696,7 +2263,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/cake_spec.rb",
@@ -3707,7 +2275,8 @@
         "lines_deleted": 4
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/course_team_spec.rb",
@@ -3718,7 +2287,8 @@
         "lines_deleted": 3
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/duty_spec.rb",
@@ -3729,7 +2299,8 @@
         "lines_deleted": 6
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/invitation_spec.rb",
@@ -3740,7 +2311,8 @@
         "lines_deleted": 19
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/mentor_management_spec.rb",
@@ -3751,7 +2323,8 @@
         "lines_deleted": 6
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/participant_spec.rb",
@@ -3761,8 +2334,70 @@
         "lines_added": 6,
         "lines_deleted": 6
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 3,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The method participant_permissions is responsible for returning permissions for multiple roles (participant, reader, reviewer, submitter), which could be separated into distinct methods for clarity and single responsibility.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 6,
+            "lines_deleted": 6,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The method authorization is responsible for determining the role of the participant based on multiple conditions, which could be refactored into separate methods for each role to adhere to the Single Responsibility Principle.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 6,
+            "lines_deleted": 6,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The delete method handles multiple scenarios (deleting with and without associations, raising errors), which could be split into smaller methods to improve clarity and maintainability.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 6,
+            "lines_deleted": 6,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "spec/models/review_response_map_spec.rb",
@@ -3773,7 +2408,8 @@
         "lines_deleted": 2
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/student_task_spec.rb",
@@ -3784,7 +2420,8 @@
         "lines_deleted": 5
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/tag_prompt_deployment_spec.rb",
@@ -3795,7 +2432,8 @@
         "lines_deleted": 9
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     },
     {
       "filename": "spec/models/team_spec.rb",
@@ -3805,8 +2443,70 @@
         "lines_added": 8,
         "lines_deleted": 8
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 3,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The method `add_member` is responsible for both checking if a user is already a member and adding them to the team, which combines multiple responsibilities.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 8,
+            "lines_deleted": 8,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The `import` method handles multiple scenarios for importing teams and managing duplicates, which violates the principle of having a single responsibility.",
+          "confidence": 0.85,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 8,
+            "lines_deleted": 8,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The `handle_duplicate` method is responsible for multiple actions based on the `handle_dups` option, which leads to a violation of the single responsibility principle.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 8,
+            "lines_deleted": 8,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "spec/models/teams_participant_spec.rb",
@@ -3816,8 +2516,50 @@
         "lines_added": 132,
         "lines_deleted": 0
       },
-      "violations_count": 0,
-      "violations": []
+      "violations_count": 2,
+      "violations": [
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "The method handles multiple responsibilities: checking if the inviter is on the team, validating the invited participant, and managing the team capacity. This could be broken down into smaller methods for clarity and maintainability.",
+          "confidence": 0.9,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 132,
+            "lines_deleted": 0,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        },
+        {
+          "type": "Single Responsibility Principle",
+          "location": {
+            "file": "unknown",
+            "line": 1
+          },
+          "reason": "This method is responsible for both retrieving team members and ensuring they are User objects. It could be split into separate methods for fetching participants and converting them to User objects.",
+          "confidence": 0.8,
+          "severity": "medium",
+          "source": "llm",
+          "in_changed_code": true,
+          "near_changed_line": true,
+          "in_modified_method": false,
+          "diff_context": {
+            "lines_added": 132,
+            "lines_deleted": 0,
+            "methods_added": [],
+            "methods_removed": []
+          }
+        }
+      ],
+      "llm_review": null
     },
     {
       "filename": "spec/support/teams_shared.rb",
@@ -3828,14 +2570,38 @@
         "lines_deleted": 1
       },
       "violations_count": 0,
-      "violations": []
+      "violations": [],
+      "llm_review": null
     }
   ],
   "metadata": {
-    "analyzed_at": "2026-02-04T19:15:44-05:00",
+    "analyzed_at": "2026-02-16T17:30:10-05:00",
     "analyzer_version": "1.0.0",
     "config": {
       "min_confidence": 0.6
-    }
+    },
+    "llm_enabled": true
+  },
+  "llm_analysis": {
+    "overall_assessment": "The pull request demonstrates a significant refactor of the student teams functionality, which appears to improve the organization and clarity of the codebase. However, there are several violations that need to be addressed to ensure adherence to best practices and maintainability.",
+    "key_findings": [
+      "The introduction of new models and controllers is a positive step towards better separation of concerns.",
+      "There are multiple violations across various files, indicating potential areas for improvement in code quality."
+    ],
+    "design_concerns": [
+      "The refactor introduces new models that may complicate the existing architecture if not properly integrated.",
+      "Some methods may be overly complex or not adhere to single responsibility principles."
+    ],
+    "suggested_review_comments": [
+      "Please address the violations in the `teams_participants_controller.rb` and `manage_team_helper.rb` files to improve code quality.",
+      "Consider simplifying complex methods in the `team.rb` model to enhance readability and maintainability."
+    ],
+    "approval_recommendation": "request_changes",
+    "priority_violations": [
+      "Complexity violations in models and controllers that could hinder maintainability.",
+      "Potential issues with method length and complexity that need to be simplified."
+    ],
+    "model": "openai/gpt-4o-mini",
+    "analyzed_at": "2026-02-16T17:30:10-05:00"
   }
 }

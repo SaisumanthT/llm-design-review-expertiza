@@ -159,14 +159,30 @@ class RubyCodeParser
     :confidence,
     :justification,
     :suggestion,
+    :llm_justification,    # AI-generated detailed explanation
+    :suggested_refactor,   # AI-generated refactoring suggestion
+    :severity,             # :critical, :high, :medium, :low
+    :impact,               # Array of impact descriptions
+    :refactoring_steps,    # Array of step-by-step refactorings
+    :benefits,             # Array of benefits from refactoring
+    :ai_metadata,          # AI model info, analyzed_at
     keyword_init: true
   ) do
     def to_h
-      candidate.to_h.merge(
+      base = candidate.to_h.merge(
         confidence: confidence,
-        justification: justification,
-        suggestion: suggestion
+        justification: justification || llm_justification,
+        suggestion: suggestion || suggested_refactor
       )
+
+      # Add AI analysis fields if present
+      base[:severity] = severity if severity
+      base[:impact] = impact if impact&.any?
+      base[:refactoring_steps] = refactoring_steps if refactoring_steps&.any?
+      base[:benefits] = benefits if benefits&.any?
+      base[:ai_metadata] = ai_metadata if ai_metadata
+
+      base
     end
 
     def type
@@ -175,6 +191,118 @@ class RubyCodeParser
 
     def file_path
       candidate.file_path
+    end
+
+    def line
+      candidate.line_number
+    end
+
+    def class_name
+      candidate.class_name
+    end
+
+    def in_changed_code
+      candidate.metadata&.dig(:in_changed_code)
+    end
+  end
+
+  # =============================================================================
+  # LLM Analysis Results
+  # =============================================================================
+
+  # LLM design review for a single file
+  LLMFileReview = Struct.new(
+    :summary,
+    :strengths,
+    :weaknesses,
+    :recommendations,
+    :severity,
+    keyword_init: true
+  ) do
+    def to_h
+      {
+        summary: summary,
+        strengths: strengths || [],
+        weaknesses: weaknesses || [],
+        recommendations: recommendations || [],
+        severity: severity || 'unknown'
+      }
+    end
+
+    def self.from_hash(hash)
+      new(
+        summary: hash['summary'] || hash[:summary],
+        strengths: hash['strengths'] || hash[:strengths] || [],
+        weaknesses: hash['weaknesses'] || hash[:weaknesses] || [],
+        recommendations: hash['recommendations'] || hash[:recommendations] || [],
+        severity: hash['severity'] || hash[:severity] || 'unknown'
+      )
+    end
+  end
+
+  # LLM analysis for a class
+  LLMClassAnalysis = Struct.new(
+    :overall_quality,
+    :strengths,
+    :weaknesses,
+    :suggestions,
+    :complexity_score,
+    keyword_init: true
+  ) do
+    def to_h
+      {
+        overall_quality: overall_quality,
+        strengths: strengths || [],
+        weaknesses: weaknesses || [],
+        suggestions: suggestions || [],
+        complexity_score: complexity_score || 0.0
+      }
+    end
+  end
+
+  # LLM analysis for an entire PR
+  LLMPRAnalysis = Struct.new(
+    :impact_summary,
+    :concerns,
+    :recommendations,
+    :approval,
+    :confidence,
+    keyword_init: true
+  ) do
+    def to_h
+      {
+        impact_summary: impact_summary,
+        concerns: concerns || [],
+        recommendations: recommendations || [],
+        approval: approval,
+        confidence: confidence || 0.0
+      }
+    end
+
+    def self.from_hash(hash)
+      new(
+        impact_summary: hash['impact_summary'] || hash[:impact_summary],
+        concerns: hash['concerns'] || hash[:concerns] || [],
+        recommendations: hash['recommendations'] || hash[:recommendations] || [],
+        approval: hash['approval'] || hash[:approval] || 'neutral',
+        confidence: hash['confidence'] || hash[:confidence] || 0.0
+      )
+    end
+  end
+
+  # Detailed suggestion with code example
+  LLMDetailedSuggestion = Struct.new(
+    :explanation,
+    :suggestion,
+    :example,
+    keyword_init: true
+  ) do
+    def to_h
+      {
+        explanation: explanation,
+        suggestion: suggestion,
+        example: example
+      }
     end
   end
 end
