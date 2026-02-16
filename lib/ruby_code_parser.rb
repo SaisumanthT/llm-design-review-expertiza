@@ -79,6 +79,7 @@ require_relative 'ruby_code_parser/reporter'
 require_relative 'ruby_code_parser/services/github_service'
 require_relative 'ruby_code_parser/services/diff_analyzer'
 require_relative 'ruby_code_parser/services/ai_explanation_service'
+require_relative 'ruby_code_parser/services/llm_file_analyzer'
 require_relative 'ruby_code_parser/services/pull_request_analyzer'
 
 # 10. PR Report generation
